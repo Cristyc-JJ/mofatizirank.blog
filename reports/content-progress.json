@@ -208,8 +208,8 @@
       "group": "魔法上网科普-网络线路",
       "title": "IPLC 与 IEPL 国际专线有什么区别？二层内网转发、延迟与稳定性原理",
       "intent": "解析IPLC物理专线与IEPL以太网专线技术差异",
-      "status": "pending",
-      "effectiveChars": 0
+      "status": "published_5k",
+      "effectiveChars": 5044
     },
     {
       "slug": "bgp-anycast-transit",
@@ -258,8 +258,8 @@
       "group": "魔法上网科普-代理协议",
       "title": "VLESS 与 REALITY 协议架构深析：去冗余加密与抗主动探测机制",
       "intent": "深度解析VLESS无状态头与REALITY偷渡证书原理",
-      "status": "pending",
-      "effectiveChars": 0
+      "status": "draft",
+      "effectiveChars": 4526
     },
     {
       "slug": "hysteria2-quic-congestion",
@@ -278,8 +278,8 @@
       "group": "魔法上网科普-网络性能",
       "title": "跨国网络延迟（RTT）、抖动与丢包率如何影响真实体验？测速指标科学解读",
       "intent": "科学解读RTT/Jitter/Loss与实际体感关系",
-      "status": "pending",
-      "effectiveChars": 0
+      "status": "draft",
+      "effectiveChars": 4504
     },
     {
       "slug": "peak-hour-congestion-mechanics",
@@ -298,8 +298,8 @@
       "group": "魔法上网科普-网络安全",
       "title": "DNS 泄露、DNS 污染与 Fake-IP 分流机制原理：如何防止本地解析暴露",
       "intent": "解析DNS污染防护与Fake-IP本地防泄露原理",
-      "status": "pending",
-      "effectiveChars": 0
+      "status": "draft",
+      "effectiveChars": 4275
     },
     {
       "slug": "webrtc-and-browser-privacy",
@@ -328,8 +328,8 @@
       "group": "魔法上网科普-机场套餐与流量知识",
       "title": "机场流量倍率（0.5x/1x/2x/5x）计费规则全解与真实单价核算方法",
       "intent": "教用户核算倍率后的真实可用流量与单价",
-      "status": "pending",
-      "effectiveChars": 0
+      "status": "draft",
+      "effectiveChars": 4101
     },
     {
       "slug": "unlimited-time-vs-monthly-plans",
@@ -348,8 +348,8 @@
       "group": "魔法上网科普-客户端使用",
       "title": "系统代理（System Proxy）与 TUN 虚拟网卡模式原理对比与应用场景",
       "intent": "对比系统代理与TUN模式的工作层级与优劣",
-      "status": "pending",
-      "effectiveChars": 0
+      "status": "draft",
+      "effectiveChars": 4221
     },
     {
       "slug": "rule-routing-geoip-geosite",
@@ -378,8 +378,8 @@
       "group": "魔法上网科普-故障诊断",
       "title": "跨境网络故障系统排查树：从本地网卡、DNS、时间同步到节点落地定位",
       "intent": "建立系统化、分层级的跨境代理故障排查流程",
-      "status": "pending",
-      "effectiveChars": 0
+      "status": "draft",
+      "effectiveChars": 4833
     },
     {
       "slug": "ai-tools-chatgpt-claude-ladder-guide",
