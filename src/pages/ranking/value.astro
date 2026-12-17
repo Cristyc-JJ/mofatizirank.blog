@@ -1,0 +1,20 @@
+---
+import RankingListPage from '../../components/RankingListPage.astro';
+import { BRANDS } from '../../data/brands';
+
+const list = BRANDS.filter((b) => b.categories.includes('value'));
+---
+
+<RankingListPage
+  title="性价比梯子推荐｜1x倍率、不限设备与均衡价格机场榜 - 魔法梯子榜"
+  description="性价比梯子推荐榜：综合考量 1x 流量倍率、同时在线设备数、折后单价与专线品质，选出日常主力与家庭多端共享更具性价比的梯子方案。"
+  h1="性价比梯子推荐：1x 倍率与多设备均衡清单"
+  lead="高性价比不等于单纯低价，而是综合考量 1x 倍率透明计费、不限设备数量与专线体验后的平衡选择。"
+  canonicalPath="/ranking/value/"
+  brands={list}
+  guideTitle="如何计算梯子的真实性价比"
+  guidePoints={[
+    '实际可用流量 = 套餐标称流量 ÷ 节点倍率；1x 倍率品牌的每一分预算都不会被高倍率节点折损。',
+    '如果不限同时在线设备数，全家手机、电脑和平板共用一个账号即可大幅摊薄人均成本。',
+  ]}
+/>

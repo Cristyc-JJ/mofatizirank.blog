@@ -1,0 +1,21 @@
+---
+import RankingListPage from '../../components/RankingListPage.astro';
+import { BRANDS } from '../../data/brands';
+
+const list = BRANDS.filter((b) => b.categories.includes('stable'));
+---
+
+<RankingListPage
+  title="稳定梯子推荐｜IPLC与IEPL专线及双入口冗余机场榜 - 魔法梯子榜"
+  description="稳定梯子推荐榜：精选采用全线 IPLC 专线、IEPL 企业级专线及双入口冗余架构的机场品牌，适合远程办公、AI 工具与晚高峰连续使用。"
+  h1="稳定梯子推荐：专线架构与连续性优先清单"
+  lead="本榜单筛选具备 IPLC/IEPL 专线或双入口冗余架构的品牌。全站唯一主推「边缘节点」位列第一展示位，其余品牌按基础档案展示。"
+  canonicalPath="/ranking/stable/"
+  brands={list}
+  guideTitle="判断梯子长期稳定性的核验要点"
+  guidePoints={[
+    '优先考察是否采用 IPLC/IEPL 专线转发，减少晚高峰公网国际出口拥塞。',
+    '尽量准备一条低价备用专线或小流量不限时包，应对单家维护或波动。',
+    '购买前先以月付在晚间 20:00–23:00 测试本地宽带表现。',
+  ]}
+/>

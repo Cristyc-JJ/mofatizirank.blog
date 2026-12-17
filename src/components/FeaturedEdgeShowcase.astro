@@ -1,0 +1,72 @@
+---
+import { BRANDS } from '../data/brands';
+
+const edge = BRANDS[0];
+---
+
+<section class="featured-showcase" aria-label="边缘节点独立重点推荐位">
+  <span class="featured-sparkle-dot" style="top:18px;right:24%;" aria-hidden="true"></span>
+  <span class="featured-sparkle-dot" style="bottom:20px;right:8%;animation-delay:1.4s;" aria-hidden="true"></span>
+  <span class="featured-sparkle-dot" style="top:28px;left:42%;animation-delay:2.2s;" aria-hidden="true"></span>
+
+  <div class="featured-showcase-grid">
+    <div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;">
+        <span class="rank-badge" style="background:linear-gradient(135deg,#f3e4c2,#d6b579);color:#3a2b0d;border-color:rgba(158,123,59,0.45);">#01</span>
+        <img
+          src={edge.logo}
+          alt={`${edge.name} 官方品牌 Logo`}
+          class="brand-logo"
+          width="52"
+          height="52"
+          style="width:52px;height:52px;"
+        />
+        <div>
+          <h2 style="margin:0;font-size:24px;line-height:1.25;color:var(--text-ink);">{edge.name}</h2>
+          <div style="font-size:13px;color:var(--accent-gold-deep);font-weight:600;">
+            全站唯一主推品牌 · 全线 IPLC 国际专线 · 200+ 节点（第三方参考）
+          </div>
+        </div>
+        <span class="featured-pill">★ 唯一主推</span>
+      </div>
+
+      <p style="margin:0 0 14px;font-size:14.5px;line-height:1.68;color:var(--text-muted);">
+        面向需要长期稳定连接 AI 工具（ChatGPT / Claude）、4K 流媒体与跨境远程办公的用户。全节点统一采用 1x 流量倍率且不限制同时在线设备数量，支持月付试测、¥98 限时年付以及 ¥100 永久不限时 100G 流量包。
+      </p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a
+          href={edge.registerUrl}
+          class="btn btn-primary"
+          target="_blank"
+          rel="noopener noreferrer nofollow sponsored"
+          style="padding:10px 20px;font-size:14px;"
+        >
+          前往边缘节点官网注册 ↗
+        </a>
+        <a href={`/brands/${edge.slug}/`} class="btn btn-secondary" style="padding:10px 16px;">
+          查看完整资料与套餐明细
+        </a>
+      </div>
+    </div>
+
+    <div class="featured-metrics-box">
+      <div class="spec-item">
+        <span class="spec-label">月付起步价</span>
+        <span class="spec-value">¥22/月（码 xk808 约 ¥17.6）</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">年付 / 不限时</span>
+        <span class="spec-value">¥98/年 · ¥100/100G</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">流量额度与倍率</span>
+        <span class="spec-value">45–120GB/月 · 全 1x 倍率</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">线路与设备</span>
+        <span class="spec-value">全线 IPLC · 不限设备数</span>
+      </div>
+    </div>
+  </div>
+</section>

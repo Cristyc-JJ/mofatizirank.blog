@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="免责声明 - 魔法梯子榜"
+  description="魔法梯子榜免责声明：商业推广关系披露、第三方价格变动提示与按月试错风险说明。"
+  canonicalPath="/disclaimer/"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '免责声明', url: '/disclaimer/' }]}
+>
+  <section class="glass-panel prose">
+    <h1>免责声明</h1>
+    <ul>
+      <li><strong>推广关系披露</strong>：本站部分品牌注册入口带有推广返利参数（已添加 <code>nofollow sponsored</code> 属性），其中「边缘节点」为全站唯一主推品牌。</li>
+      <li><strong>不构成性能保证</strong>：网络加速服务受本地宽带、国际出口拥塞及节点维护等客观因素影响较大，本站不承诺任何品牌在特定地区的绝对速度或 100% 连通率。</li>
+      <li><strong>消费风险提示</strong>：部分品牌明确标注不提供退款服务，建议新用户优先选择月付最低档位测试后再做长期决定。</li>
+    </ul>
+  </section>
+</BaseLayout>

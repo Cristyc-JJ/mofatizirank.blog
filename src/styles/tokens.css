@@ -1,0 +1,35 @@
+:root {
+  /* 月光繁星核心配色 */
+  --bg-moonlight: #F9F8FF;
+  --bg-nebula: #EEE8FF;
+  --accent-indigo: #7052CF;
+  --accent-indigo-deep: #583BB5;
+  --accent-silver: #D9E5FA;
+  --accent-gold: #D6B579;
+  --accent-gold-deep: #9E7B3B;
+  --text-ink: #29213F;
+  --text-muted: #564B73;
+  --text-soft: #736892;
+
+  /* 水晶玻璃表面 */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(112, 82, 207, 0.16);
+  --glass-border-hover: rgba(112, 82, 207, 0.38);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+
+  /* 阴影与微光 */
+  --shadow-card: 0 10px 30px -10px rgba(41, 33, 63, 0.08), 0 2px 8px -2px rgba(112, 82, 207, 0.06);
+  --shadow-card-hover: 0 18px 40px -12px rgba(112, 82, 207, 0.18), 0 4px 14px -2px rgba(217, 229, 250, 0.45);
+  --shadow-gold: 0 14px 36px -10px rgba(214, 181, 121, 0.34), 0 0 0 1px rgba(214, 181, 121, 0.52);
+  --shadow-gold-hover: 0 20px 44px -10px rgba(214, 181, 121, 0.44), 0 0 24px rgba(214, 181, 121, 0.25);
+
+  /* 排版与布局 */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --container-max: 1220px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+}

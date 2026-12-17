@@ -1,0 +1,95 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('knowledge');
+  return articles.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const title = `${entry.data.title} - ${SITE.name}`;
+const schemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: entry.data.title,
+    description: entry.data.description,
+    datePublished: entry.data.pubDate,
+    dateModified: entry.data.updatedDate,
+    author: { '@type': 'Organization', name: SITE.name },
+    publisher: { '@type': 'Organization', name: SITE.name },
+  },
+];
+
+if (entry.data.faqs && entry.data.faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: entry.data.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={title}
+  description={entry.data.description}
+  canonicalPath={`/knowledge/${entry.id}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '魔法上网知识学院', url: '/knowledge/' },
+    { name: entry.data.category, url: '/knowledge/' },
+    { name: entry.data.title, url: `/knowledge/${entry.id}/` },
+  ]}
+  jsonLd={schemas}
+>
+  <article class="glass-panel prose">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+      <span class="badge-muted">知识学院 · {entry.data.category}</span>
+      <span class="brand-sub">发布：{entry.data.pubDate} · 最近核验：{entry.data.updatedDate}</span>
+    </div>
+
+    <h1 style="margin:0 0 12px;font-size:clamp(22px,2.8vw,29px);">{entry.data.title}</h1>
+
+    <div style="padding:14px 16px;border-radius:12px;background:rgba(238,232,255,0.55);border:1px solid rgba(112,82,207,0.18);margin-bottom:18px;">
+      <strong style="color:var(--accent-indigo-deep);">核心结论（GEO/AEO 速览）：</strong>
+      <p style="margin:6px 0 0;">{entry.data.coreAnswer}</p>
+    </div>
+
+    <Content />
+
+    {
+      entry.data.recommendedLink && (
+        <div style="margin-top:22px;padding:14px 16px;border-radius:12px;background:rgba(217,229,250,0.45);border:1px solid rgba(112,82,207,0.16);">
+          <strong>延伸选购专题：</strong>
+          <a href={entry.data.recommendedLink.href}>{entry.data.recommendedLink.label} →</a>
+        </div>
+      )
+    }
+
+    {
+      entry.data.faqs && entry.data.faqs.length > 0 && (
+        <section style="margin-top:24px;padding-top:16px;border-top:1px solid rgba(112,82,207,0.14);">
+          <h2>本文专属常见问题（FAQ）</h2>
+          {entry.data.faqs.map((f) => (
+            <div style="margin-bottom:12px;">
+              <h3>{f.q}</h3>
+              <p>{f.a}</p>
+            </div>
+          ))}
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

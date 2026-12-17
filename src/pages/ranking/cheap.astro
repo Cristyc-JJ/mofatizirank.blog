@@ -1,0 +1,21 @@
+---
+import RankingListPage from '../../components/RankingListPage.astro';
+import { BRANDS } from '../../data/brands';
+
+const list = BRANDS.filter((b) => b.categories.includes('cheap'));
+---
+
+<RankingListPage
+  title="便宜梯子推荐｜¥15起低门槛月付与高性价比年付方案 - 魔法梯子榜"
+  description="便宜梯子推荐榜：整理月付 ¥15–¥16.8 起步及 ¥89–¥98 限时年付小流量方案，适合轻度网页浏览、学术检索与备用梯子需求。"
+  h1="便宜梯子推荐：低门槛月付与轻量年付方案"
+  lead="适合学生党、轻度网页浏览、AI 对话工具及备用线路需求。整理月付 ¥15–¥16.8 起步与 ¥89–¥98 限时年付品牌。"
+  canonicalPath="/ranking/cheap/"
+  brands={list}
+  guideTitle="挑选低价梯子的避坑提示"
+  guidePoints={[
+    '低价小流量包（50GB–60GB/月）适合查资料与文字办公，不适合长期刷 4K 高码率视频。',
+    '留意折后价格是否依赖特定优惠码（如 7 折或 8 折码），结算前在官网核对最终金额。',
+    '部分低价套餐标注待核验流量额度或不支持退款，建议按月购买。',
+  ]}
+/>

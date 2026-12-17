@@ -1,0 +1,452 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturedEdgeShowcase from '../components/FeaturedEdgeShowcase.astro';
+import RightSidebar from '../components/RightSidebar.astro';
+import { BRANDS } from '../data/brands';
+import { CATEGORY_FILTERS, KNOWLEDGE_CATEGORIES, SITE } from '../data/site';
+
+const guides = (await getCollection('guides')).sort((a, b) =>
+  b.data.updatedDate.localeCompare(a.data.updatedDate)
+);
+
+const pageTitle = '2026梯子推荐与2027梯子推荐榜｜魔法上网、魔法梯子 - 魔法梯子榜';
+const pageDescription =
+  '魔法梯子榜整理2026及2027梯子推荐、魔法上网工具、12家机场品牌资料、套餐价格及稳定性、性价比选购指南，帮助用户比较适合自己的梯子服务。';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026与2027魔法梯子推荐榜（12家机场品牌长榜单）',
+  description: pageDescription,
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((brand) => ({
+    '@type': 'ListItem',
+    position: brand.rank,
+    name: brand.name,
+    url: `${SITE.domain}/brands/${brand.slug}/`,
+  })),
+};
+
+const stableBrands = BRANDS.filter((b) => b.categories.includes('stable')).slice(0, 3);
+const cheapBrands = BRANDS.filter((b) => b.categories.includes('cheap')).slice(0, 3);
+const valueBrands = BRANDS.filter((b) => b.categories.includes('value')).slice(0, 3);
+const speedBrands = BRANDS.filter((b) => b.categories.includes('high-speed')).slice(0, 3);
+
+const homeFaqs = [
+  {
+    q: '商业展示顺序与客观性能排名有什么区别？',
+    a: '「边缘节点」为全站唯一主推品牌，固定位于第一展示位；其余 11 家品牌按收录档案顺序完整展示，不设第二主推。商业推荐顺序不代表客观性能排名，未确认字段均独立标明「待核验」。',
+  },
+  {
+    q: '2026 与 2027 梯子推荐榜该如何参考？',
+    a: '2026 榜单侧重当前在售套餐与协议参数核验；2027 榜单定位为面向 2027 年的选购规划指南（关注专线冗余与 VLESS/Hysteria 2 协议演进），不虚构尚未发生的未来实测数据。',
+  },
+  {
+    q: '第一次购买梯子建议选月付还是年付？',
+    a: '建议先选月付最低档（如 ¥15–¥22/月）在本地晚高峰实测 3–7 天，确认稳定后再考虑季付或年付。多家服务商明确标注不支持退款。',
+  },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath="/"
+  wide={true}
+  jsonLd={itemListSchema}
+>
+  <!-- 1. 独立大字号 H1 + 导读 + 横向专题入口 -->
+  <section class="v2-header-zone">
+    <h1 class="v2-h1">
+      <span class="h1-line-1">2026梯子推荐 · 2027梯子推荐</span>
+      <span class="h1-line-2">魔法上网与魔法梯子推荐榜</span>
+    </h1>
+    <div class="v2-lead">
+      <p>
+        <strong>魔法梯子榜（mofatizirank.blog）</strong>是专注于 2026 与 2027 梯子推荐、魔法上网工具与机场品牌资料核验的独立中文导航与评测数据库。全站系统收录并持续核验<strong>边缘节点、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速</strong>共 12 家服务商，从月付起步价、限时年付、一次性不限时流量包、流量倍率（1x 计费）到 IPLC/IEPL 专线架构及协议兼容，为你提供清晰可查的决策依据。
+      </p>
+      <p>
+        全站内容围绕五大核心板块展开：首页同时提供<strong>横向品牌速览卡片</strong>与 <strong>#01–#12 连续纵向长榜单</strong>；专题频道覆盖<a href="/2027/">2027梯子推荐选购指南</a>、<a href="/2026/">2026梯子推荐</a>以及<a href="/ranking/stable/">稳定</a>、<a href="/ranking/cheap/">便宜</a>、<a href="/ranking/value/">性价比</a>、<a href="/ranking/high-speed/">高速</a>四大场景榜单；<a href="/compare/">12家套餐对比表</a>支持横向核对价格与设备限制；<a href="/magic-internet/">魔法上网指南</a>、<a href="/guides/">使用教程中心</a>与<a href="/faq/">常见问题（FAQ）</a>则完整解答 Clash Verge Rev、Shadowrocket、sing-box 配置与排错难题，并配备 Pagefind 全站静态检索。
+      </p>
+      <p>
+        本站严格区分商业推荐与客观参数：<strong>边缘节点</strong>为全站唯一主推品牌，固定位于第一展示位；商业展示顺序不代表客观性能排名。所有套餐价格、优惠码与线路资料均标明参考来源与最近核验日期（{SITE.lastUpdated}），未在公开渠道确认的字段均明确标注「待核验」，绝不虚构评分或尚未发生的未来测试结果。
+      </p>
+    </div>
+    <nav class="topic-bar" aria-label="年度与分类专题入口">
+      <a href="/2027/" class="topic-link is-highlight">2027梯子推荐</a>
+      <a href="/2026/" class="topic-link is-highlight">2026梯子推荐</a>
+      <a href="/ranking/stable/" class="topic-link">稳定梯子</a>
+      <a href="/ranking/cheap/" class="topic-link">便宜梯子</a>
+      <a href="/ranking/value/" class="topic-link">性价比梯子</a>
+      <a href="/ranking/high-speed/" class="topic-link">高速梯子</a>
+      <a href="/magic-ladder/" class="topic-link">AI梯子选购</a>
+      <a href="/magic-internet/" class="topic-link">魔法上网指南</a>
+    </nav>
+  </section>
+
+  <!-- 2. 主内容区 + 右侧单边栏 -->
+  <div class="v2-layout">
+    <div class="v2-main-col">
+      <!-- 3. 边缘节点独立大型展示位 -->
+      <FeaturedEdgeShowcase />
+
+      <!-- 4. 形态一：横向品牌卡片展示区 -->
+      <section aria-label="精选品牌横向卡片浏览">
+        <div class="carousel-header">
+          <div>
+            <h2 style="margin:0;font-size:20px;color:var(--text-ink);">12 家收录品牌速览卡片</h2>
+            <span class="disclosure-note">支持横向滑动浏览全部品牌核心定位与起步价</span>
+          </div>
+          <div class="carousel-nav-btns">
+            <button type="button" class="carousel-btn" id="carousel-prev" aria-label="向左滑动">‹</button>
+            <button type="button" class="carousel-btn" id="carousel-next" aria-label="向右滑动">›</button>
+          </div>
+        </div>
+
+        <div class="brand-carousel" id="brand-carousel-track">
+          {
+            BRANDS.map((b) => (
+              <article class:list={['carousel-card', { 'is-featured': b.isFeatured }]}>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                    <img
+                      src={b.logo}
+                      alt={`${b.name} Logo`}
+                      class="brand-logo"
+                      width="36"
+                      height="36"
+                      style="width:36px;height:36px;"
+                      loading="lazy"
+                    />
+                    <div style="min-width:0;">
+                      <div style="font-weight:700;font-size:15.5px;color:var(--text-ink);">{b.name}</div>
+                      <div style="font-size:12px;color:var(--text-soft);">#{String(b.rank).padStart(2, '0')} · {b.startingPrice.split('（')[0]}</div>
+                    </div>
+                  </div>
+                  {b.isFeatured && <span class="featured-pill">★ 主推</span>}
+                </div>
+                <div style="font-size:12.5px;color:var(--text-muted);line-height:1.5;">
+                  {b.positioning}
+                </div>
+                <div style="margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <a href={`/brands/${b.slug}/`} class="btn btn-secondary" style="padding:6px 8px;font-size:12.5px;">资料</a>
+                  <a
+                    href={b.registerUrl}
+                    class="btn btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer nofollow sponsored"
+                    style="padding:6px 8px;font-size:12.5px;"
+                  >
+                    注册 ↗
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 5. 形态二：12家机场完整连续纵向长榜单 -->
+      <section aria-label="12家机场完整连续排行榜">
+        <div class="long-list-controls">
+          <div>
+            <h2 style="margin:0 0 4px;font-size:21px;color:var(--text-ink);">12 家机场品牌完整连续榜单（#01–#12）</h2>
+            <span class="disclosure-note">
+              商业披露：#01「边缘节点」为唯一主推品牌，展示顺序不代表客观性能排名 · 最近核验：{SITE.lastUpdated}
+            </span>
+          </div>
+          <div class="filter-pills" role="group" aria-label="长榜单分类筛选">
+            {
+              CATEGORY_FILTERS.map((cat, idx) => (
+                <button
+                  type="button"
+                  class:list={['filter-pill', { 'is-active': idx === 0 }]}
+                  data-cat-filter={cat.id}
+                >
+                  {cat.label}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="long-list-stack" id="long-ranking-list">
+          {
+            BRANDS.map((b) => (
+              <article
+                class:list={['long-rank-row', { 'is-featured': b.isFeatured }]}
+                data-long-row
+                data-categories={b.categories.join(',')}
+              >
+                <div class="long-rank-num">
+                  <span class="rank-badge">#{String(b.rank).padStart(2, '0')}</span>
+                  <img
+                    src={b.logo}
+                    alt={`${b.name} 官方品牌 Logo`}
+                    class="brand-logo"
+                    width="44"
+                    height="44"
+                    loading={b.rank <= 5 ? 'eager' : 'lazy'}
+                  />
+                </div>
+
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                    <h3 style="margin:0;font-size:18px;color:var(--text-ink);">{b.name}</h3>
+                    {b.isFeatured && <span class="featured-pill">★ 唯一主推</span>}
+                  </div>
+                  <p style="margin:0 0 8px;font-size:13.5px;line-height:1.58;color:var(--text-muted);">
+                    {b.summary}
+                  </p>
+                  <div class="scenario-tags">
+                    {b.scenarios.slice(0, 3).map((tag) => <span class="scenario-tag">{tag}</span>)}
+                  </div>
+                </div>
+
+                <div class="long-rank-specs">
+                  <div class="spec-item">
+                    <span class="spec-label">套餐价格</span>
+                    <span class="spec-value">{b.startingPrice}</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">流量额度</span>
+                    <span class="spec-value">{b.trafficQuota}</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">线路资料</span>
+                    <span class="spec-value">{b.lineType}</span>
+                  </div>
+                  <div class="spec-item">
+                    <span class="spec-label">设备 / 限制</span>
+                    <span class="spec-value">{b.deviceLimit}</span>
+                  </div>
+                </div>
+
+                <div class="long-rank-actions">
+                  <a
+                    href={b.registerUrl}
+                    class="btn btn-primary"
+                    target="_blank"
+                    rel="noopener noreferrer nofollow sponsored"
+                  >
+                    注册购买 ↗
+                  </a>
+                  <a href={`/brands/${b.slug}/`} class="btn btn-secondary">
+                    品牌详情
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 6. 分类精选条：稳定 / 便宜 / 性价比 / 高速 -->
+      <section aria-label="四大场景分类推荐">
+        <div class="section-head">
+          <h2>按场景挑选：稳定、便宜、性价比与高速梯子推荐</h2>
+          <a href="/ranking/">查看全部分类榜单 →</a>
+        </div>
+        <div class="category-strip-grid">
+          <div class="category-strip-box">
+            <div class="category-strip-head">
+              <h3>稳定梯子推荐</h3>
+              <a href="/ranking/stable/">全部 →</a>
+            </div>
+            <div class="mini-brand-list">
+              {
+                stableBrands.map((b) => (
+                  <div class="mini-brand-item">
+                    <span><strong>{b.name}</strong> · {b.lineType}</span>
+                    <a href={`/brands/${b.slug}/`}>档案</a>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="category-strip-box">
+            <div class="category-strip-head">
+              <h3>便宜梯子推荐</h3>
+              <a href="/ranking/cheap/">全部 →</a>
+            </div>
+            <div class="mini-brand-list">
+              {
+                cheapBrands.map((b) => (
+                  <div class="mini-brand-item">
+                    <span><strong>{b.name}</strong> · {b.startingPrice}</span>
+                    <a href={`/brands/${b.slug}/`}>档案</a>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="category-strip-box">
+            <div class="category-strip-head">
+              <h3>性价比梯子推荐</h3>
+              <a href="/ranking/value/">全部 →</a>
+            </div>
+            <div class="mini-brand-list">
+              {
+                valueBrands.map((b) => (
+                  <div class="mini-brand-item">
+                    <span><strong>{b.name}</strong> · {b.trafficMultiplier}</span>
+                    <a href={`/brands/${b.slug}/`}>档案</a>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="category-strip-box">
+            <div class="category-strip-head">
+              <h3>高速梯子推荐</h3>
+              <a href="/ranking/high-speed/">全部 →</a>
+            </div>
+            <div class="mini-brand-list">
+              {
+                speedBrands.map((b) => (
+                  <div class="mini-brand-item">
+                    <span><strong>{b.name}</strong> · {b.trafficQuota}</span>
+                    <a href={`/brands/${b.slug}/`}>档案</a>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 魔法上网知识学院（八大科普分类展示） -->
+      <section class="glass-panel" aria-label="魔法上网知识学院">
+        <div class="section-head" style="margin-bottom:10px;">
+          <h2>魔法上网知识学院：八大技术专栏</h2>
+          <a href="/knowledge/">进入知识学院总览 →</a>
+        </div>
+        <div class="category-strip-grid">
+          {
+            KNOWLEDGE_CATEGORIES.map((cat, idx) => (
+              <a href={`/knowledge/#cat-${idx + 1}`} class="quick-link-card">
+                <strong>第{idx + 1}类：{cat.id}</strong>
+                <span>{cat.desc}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 8. 魔法上网选购指南 -->
+      <section class="glass-panel prose" aria-label="魔法上网选购指南">
+        <div class="section-head" style="margin-bottom:8px;">
+          <h2>魔法上网选购指南：四步避开踩坑</h2>
+          <a href="/magic-internet/">完整魔法上网指南 →</a>
+        </div>
+        <ul>
+          <li><strong>先月付后年付</strong>：在本地宽带晚高峰（20:00–23:00）实测连通性与丢包率后再决定是否升级长周期。</li>
+          <li><strong>核对流量倍率</strong>：优先选择 1x 全节点计费（如边缘节点、极连云、光年梯），避免高倍率节点造成流量虚耗。</li>
+          <li><strong>认准标准协议</strong>：支持 Shadowsocks、Trojan、VLESS 或 Hysteria 2 的品牌可直接导入 Clash Verge Rev、Shadowrocket 等开源/商店客户端。</li>
+        </ul>
+      </section>
+
+      <!-- 8. 梯子套餐对比速览 -->
+      <section aria-label="梯子套餐对比">
+        <div class="section-head">
+          <h2>梯子套餐价格与倍率对比速览</h2>
+          <a href="/compare/">查看完整 12 家横向对比表 →</a>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>品牌</th>
+                <th>起步月付</th>
+                <th>年付参考</th>
+                <th>流量额度</th>
+                <th>倍率</th>
+                <th>线路架构</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                BRANDS.slice(0, 6).map((b) => (
+                  <tr>
+                    <td><a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a></td>
+                    <td>{b.startingPrice}</td>
+                    <td>{b.yearlyPrice}</td>
+                    <td>{b.trafficQuota}</td>
+                    <td>{b.trafficMultiplier}</td>
+                    <td>{b.lineType}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 9. 最新文章 -->
+      <section aria-label="最新教程与百科文章">
+        <div class="section-head">
+          <h2>最新魔法上网教程与协议百科</h2>
+          <a href="/guides/">进入教程中心 →</a>
+        </div>
+        <div class="category-strip-grid">
+          {
+            guides.map((g) => (
+              <a href={`/guides/${g.id}/`} class="quick-link-card">
+                <strong>{g.data.title}</strong>
+                <span>{g.data.category} · {g.data.summary}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 10. 常见问题 -->
+      <section class="glass-panel prose" aria-label="梯子常见问题">
+        <div class="section-head" style="margin-bottom:8px;">
+          <h2>梯子选购常见问题（FAQ）</h2>
+          <a href="/faq/">查看全部 FAQ →</a>
+        </div>
+        {
+          homeFaqs.map((item) => (
+            <div style="margin-top:12px;">
+              <h3 style="margin:0 0 4px;">{item.q}</h3>
+              <p style="margin:0;">{item.a}</p>
+            </div>
+          ))
+        }
+      </section>
+    </div>
+
+    <!-- 右侧单边栏 -->
+    <RightSidebar />
+  </div>
+</BaseLayout>
+
+<script>
+  // 横向品牌卡片滑动按钮
+  const track = document.getElementById('brand-carousel-track');
+  const prevBtn = document.getElementById('carousel-prev');
+  const nextBtn = document.getElementById('carousel-next');
+  if (track && prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', () => track.scrollBy({ left: -300, behavior: 'smooth' }));
+    nextBtn.addEventListener('click', () => track.scrollBy({ left: 300, behavior: 'smooth' }));
+  }
+
+  // 12家连续长榜单分类筛选
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-cat-filter]');
+  const longRows = document.querySelectorAll<HTMLElement>('[data-long-row]');
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.catFilter || 'all';
+      filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      longRows.forEach((row) => {
+        const cats = (row.dataset.categories || '').split(',');
+        row.classList.toggle('is-hidden', cat !== 'all' && !cats.includes(cat));
+      });
+    });
+  });
+</script>

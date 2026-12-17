@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { FAQ_CATEGORIES, FAQS } from '../../data/faqs';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQS.slice(0, 36).map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="梯子常见问题（FAQ 120问）｜选购、倍率、线路、客户端与排错 - 魔法梯子榜"
+  description="魔法梯子榜独立 FAQ 中心，覆盖 2026/2027 梯子推荐、魔法上网基础、线路协议、流量倍率、12家品牌专属疑问、客户端配置与故障排查共 120 个真实问答。"
+  canonicalPath="/faq/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: 'FAQ常见问题（120问）', url: '/faq/' },
+  ]}
+  jsonLd={faqSchema}
+>
+  <section class="page-intro-compact">
+    <h1>梯子常见问题中心（共 {FAQS.length} 问 · 12 大分类）</h1>
+    <p class="intro-lead">
+      每个问题均对应最适合的核心解答与专题延伸链接，避免全站重复复制相同答案。点击下方分类可快速跳转至对应问答区块。
+    </p>
+  </section>
+
+  <nav class="topic-bar" style="margin-bottom:20px;" aria-label="FAQ分类目录">
+    {
+      FAQ_CATEGORIES.map((cat, idx) => (
+        <a href={`#faq-cat-${idx + 1}`} class="topic-link">
+          {idx + 1}. {cat}
+        </a>
+      ))
+    }
+  </nav>
+
+  <div style="display:flex;flex-direction:column;gap:20px;">
+    {
+      FAQ_CATEGORIES.map((cat, idx) => {
+        const items = FAQS.filter((f) => f.category === cat);
+        return (
+          <section class="glass-panel prose" id={`faq-cat-${idx + 1}`}>
+            <h2 style="margin-top:0;">{idx + 1}. {cat}（{items.length} 问）</h2>
+            {items.map((item, qIdx) => (
+              <div style={qIdx > 0 ? 'margin-top:14px;padding-top:12px;border-top:1px solid rgba(112,82,207,0.1);' : ''}>
+                <h3 style="margin:0 0 4px;">{item.q}</h3>
+                <p style="margin:0 0 4px;">{item.a}</p>
+                <a href={item.relatedHref} style="font-size:12.5px;">延伸阅读：{item.relatedLabel} →</a>
+              </div>
+            ))}
+          </section>
+        );
+      })
+    }
+  </div>
+</BaseLayout>

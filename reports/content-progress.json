@@ -1,0 +1,585 @@
+{
+  "targetPerArticleChars": 10000,
+  "newArticlesTarget": 40,
+  "newArticlesTotalCharsTarget": 400000,
+  "lastUpdated": "2026-12-17",
+  "existingToUpgrade": [
+    {
+      "url": "/2026/",
+      "file": "src/pages/2026/index.astro",
+      "type": "年度专题",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/2027/",
+      "file": "src/pages/2027/index.astro",
+      "type": "年度专题",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/ranking/",
+      "file": "src/pages/ranking/index.astro",
+      "type": "分类榜单",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/ranking/stable/",
+      "file": "src/pages/ranking/stable.astro",
+      "type": "分类榜单",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/ranking/cheap/",
+      "file": "src/pages/ranking/cheap.astro",
+      "type": "分类榜单",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/ranking/value/",
+      "file": "src/pages/ranking/value.astro",
+      "type": "分类榜单",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/ranking/high-speed/",
+      "file": "src/pages/ranking/high-speed.astro",
+      "type": "分类榜单",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/magic-internet/",
+      "file": "src/pages/magic-internet/index.astro",
+      "type": "核心专题",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/magic-ladder/",
+      "file": "src/pages/magic-ladder/index.astro",
+      "type": "核心专题",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/guides/buying-guide/",
+      "file": "src/content/guides/buying-guide.md",
+      "type": "现有文章",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/guides/client-setup/",
+      "file": "src/content/guides/client-setup.md",
+      "type": "现有文章",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/guides/protocols-explained/",
+      "file": "src/content/guides/protocols-explained.md",
+      "type": "现有文章",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/guides/troubleshooting/",
+      "file": "src/content/guides/troubleshooting.md",
+      "type": "现有文章",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/bianyuan-jiedian/",
+      "file": "src/data/brand-essays/bianyuan-jiedian.md",
+      "type": "品牌深度文章-边缘节点",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/jilianyun/",
+      "file": "src/data/brand-essays/jilianyun.md",
+      "type": "品牌深度文章-极连云",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/guangnianti/",
+      "file": "src/data/brand-essays/guangnianti.md",
+      "type": "品牌深度文章-光年梯",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/sujie/",
+      "file": "src/data/brand-essays/sujie.md",
+      "type": "品牌深度文章-速界",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/kuaili/",
+      "file": "src/data/brand-essays/kuaili.md",
+      "type": "品牌深度文章-快狸",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/kexinyun/",
+      "file": "src/data/brand-essays/kexinyun.md",
+      "type": "品牌深度文章-可信云",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/yunjiexian/",
+      "file": "src/data/brand-essays/yunjiexian.md",
+      "type": "品牌深度文章-云界线",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/dalaoyun/",
+      "file": "src/data/brand-essays/dalaoyun.md",
+      "type": "品牌深度文章-大佬云",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/huanqiuti/",
+      "file": "src/data/brand-essays/huanqiuti.md",
+      "type": "品牌深度文章-环球梯",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/shandianshu/",
+      "file": "src/data/brand-essays/shandianshu.md",
+      "type": "品牌深度文章-闪电鼠",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/liulianyun/",
+      "file": "src/data/brand-essays/liulianyun.md",
+      "type": "品牌深度文章-榴莲云",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "url": "/brands/shenxingjiasu/",
+      "file": "src/data/brand-essays/shenxingjiasu.md",
+      "type": "品牌深度文章-神行加速",
+      "status": "pending",
+      "effectiveChars": 0
+    }
+  ],
+  "newArticles": [
+    {
+      "slug": "what-is-airport-proxy",
+      "url": "/knowledge/what-is-airport-proxy/",
+      "file": "src/content/knowledge/what-is-airport-proxy.md",
+      "group": "魔法上网科普-基础概念",
+      "title": "什么是机场代理与订阅制科学上网服务？核心原理与常见术语全解",
+      "intent": "解释机场订阅制代理概念与工作流程",
+      "status": "completed",
+      "effectiveChars": 10137
+    },
+    {
+      "slug": "vpn-vs-proxy-airport",
+      "url": "/knowledge/vpn-vs-proxy-airport/",
+      "file": "src/content/knowledge/vpn-vs-proxy-airport.md",
+      "group": "魔法上网科普-基础概念",
+      "title": "传统 VPN 与协议代理机场有什么本质区别？架构、分流与适用场景对比",
+      "intent": "对比传统全局VPN与规则分流代理机场",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "iplc-vs-iepl-lines",
+      "url": "/knowledge/iplc-vs-iepl-lines/",
+      "file": "src/content/knowledge/iplc-vs-iepl-lines.md",
+      "group": "魔法上网科普-网络线路",
+      "title": "IPLC 与 IEPL 国际专线有什么区别？二层内网转发、延迟与稳定性原理",
+      "intent": "解析IPLC物理专线与IEPL以太网专线技术差异",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "bgp-anycast-transit",
+      "url": "/knowledge/bgp-anycast-transit/",
+      "file": "src/content/knowledge/bgp-anycast-transit.md",
+      "group": "魔法上网科普-网络线路",
+      "title": "BGP 三网优化中转与 Anycast 任播入口解析：电信、联通、移动如何选路",
+      "intent": "解释国内BGP入口调度与三网优化机制",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "cn2-gia-vs-4837-cmi",
+      "url": "/knowledge/cn2-gia-vs-4837-cmi/",
+      "file": "src/content/knowledge/cn2-gia-vs-4837-cmi.md",
+      "group": "魔法上网科普-网络线路",
+      "title": "CN2 GIA、联通 4837 与移动 CMI 骨干网差异及晚高峰丢包成因",
+      "intent": "对比三大运营商国际精品公网线路特征",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "shadowsocks-aead-protocol",
+      "url": "/knowledge/shadowsocks-aead-protocol/",
+      "file": "src/content/knowledge/shadowsocks-aead-protocol.md",
+      "group": "魔法上网科普-代理协议",
+      "title": "Shadowsocks 与 AEAD 加密套件原理详解：为何轻量协议仍在专线机场普及",
+      "intent": "解释SS协议轻量转发与AEAD认证加密",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "trojan-tls-camouflage",
+      "url": "/knowledge/trojan-tls-camouflage/",
+      "file": "src/content/knowledge/trojan-tls-camouflage.md",
+      "group": "魔法上网科普-代理协议",
+      "title": "Trojan 协议如何基于 TLS 1.3 伪装 HTTPS 流量？握手过程与安全特征",
+      "intent": "解析Trojan TLS伪装机制与适用场景",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "vless-reality-architecture",
+      "url": "/knowledge/vless-reality-architecture/",
+      "file": "src/content/knowledge/vless-reality-architecture.md",
+      "group": "魔法上网科普-代理协议",
+      "title": "VLESS 与 REALITY 协议架构深析：去冗余加密与抗主动探测机制",
+      "intent": "深度解析VLESS无状态头与REALITY偷渡证书原理",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "hysteria2-quic-congestion",
+      "url": "/knowledge/hysteria2-quic-congestion/",
+      "file": "src/content/knowledge/hysteria2-quic-congestion.md",
+      "group": "魔法上网科普-代理协议",
+      "title": "Hysteria 2 与 QUIC 拥塞控制解析：高丢包弱网环境下的加速与 UDP 限速应对",
+      "intent": "解释Hysteria 2基于QUIC的弱网加速与QoS应对",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "latency-jitter-packet-loss",
+      "url": "/knowledge/latency-jitter-packet-loss/",
+      "file": "src/content/knowledge/latency-jitter-packet-loss.md",
+      "group": "魔法上网科普-网络性能",
+      "title": "跨国网络延迟（RTT）、抖动与丢包率如何影响真实体验？测速指标科学解读",
+      "intent": "科学解读RTT/Jitter/Loss与实际体感关系",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "peak-hour-congestion-mechanics",
+      "url": "/knowledge/peak-hour-congestion-mechanics/",
+      "file": "src/content/knowledge/peak-hour-congestion-mechanics.md",
+      "group": "魔法上网科普-网络性能",
+      "title": "晚高峰 20:00–23:00 网络卡顿的底层成因：国际出口带宽与转发瓶颈",
+      "intent": "分析晚高峰跨网拥塞与专线抗拥塞原理",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "dns-leak-and-fake-ip",
+      "url": "/knowledge/dns-leak-and-fake-ip/",
+      "file": "src/content/knowledge/dns-leak-and-fake-ip.md",
+      "group": "魔法上网科普-网络安全",
+      "title": "DNS 泄露、DNS 污染与 Fake-IP 分流机制原理：如何防止本地解析暴露",
+      "intent": "解析DNS污染防护与Fake-IP本地防泄露原理",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "webrtc-and-browser-privacy",
+      "url": "/knowledge/webrtc-and-browser-privacy/",
+      "file": "src/content/knowledge/webrtc-and-browser-privacy.md",
+      "group": "魔法上网科普-网络安全",
+      "title": "WebRTC 真实 IP 泄露排查与浏览器跨境访问隐私防护指南",
+      "intent": "指导排查浏览器WebRTC泄露与指纹隔离",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "zero-log-and-tls-security",
+      "url": "/knowledge/zero-log-and-tls-security/",
+      "file": "src/content/knowledge/zero-log-and-tls-security.md",
+      "group": "魔法上网科普-网络安全",
+      "title": "代理传输加密与服务端日志风险：用户如何评估服务商隐私边界",
+      "intent": "客观分析代理链路加密边界与无日志核验方法",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "traffic-multiplier-billing",
+      "url": "/knowledge/traffic-multiplier-billing/",
+      "file": "src/content/knowledge/traffic-multiplier-billing.md",
+      "group": "魔法上网科普-机场套餐与流量知识",
+      "title": "机场流量倍率（0.5x/1x/2x/5x）计费规则全解与真实单价核算方法",
+      "intent": "教用户核算倍率后的真实可用流量与单价",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "unlimited-time-vs-monthly-plans",
+      "url": "/knowledge/unlimited-time-vs-monthly-plans/",
+      "file": "src/content/knowledge/unlimited-time-vs-monthly-plans.md",
+      "group": "魔法上网科普-机场套餐与流量知识",
+      "title": "不限时一次性流量包 vs 月付/年付套餐：不同使用频率的成本模型",
+      "intent": "建立低频/中频/高频用户的套餐成本模型",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "tun-mode-vs-system-proxy",
+      "url": "/knowledge/tun-mode-vs-system-proxy/",
+      "file": "src/content/knowledge/tun-mode-vs-system-proxy.md",
+      "group": "魔法上网科普-客户端使用",
+      "title": "系统代理（System Proxy）与 TUN 虚拟网卡模式原理对比与应用场景",
+      "intent": "对比系统代理与TUN模式的工作层级与优劣",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "rule-routing-geoip-geosite",
+      "url": "/knowledge/rule-routing-geoip-geosite/",
+      "file": "src/content/knowledge/rule-routing-geoip-geosite.md",
+      "group": "魔法上网科普-客户端使用",
+      "title": "分流规则（GeoIP / Geosite / Rule-Provider）编写与直连/代理策略优化",
+      "intent": "讲解GeoIP/Geosite分流规则结构与策略组设计",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "sub-conversion-and-security",
+      "url": "/knowledge/sub-conversion-and-security/",
+      "file": "src/content/knowledge/sub-conversion-and-security.md",
+      "group": "魔法上网科普-客户端使用",
+      "title": "订阅链接结构、订阅转换原理与第三方托管安全注意事项",
+      "intent": "解析订阅Base64/YAML结构与转换托管风险",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "cross-border-diagnostics-tree",
+      "url": "/knowledge/cross-border-diagnostics-tree/",
+      "file": "src/content/knowledge/cross-border-diagnostics-tree.md",
+      "group": "魔法上网科普-故障诊断",
+      "title": "跨境网络故障系统排查树：从本地网卡、DNS、时间同步到节点落地定位",
+      "intent": "建立系统化、分层级的跨境代理故障排查流程",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "ai-tools-chatgpt-claude-ladder-guide",
+      "url": "/guides/ai-tools-chatgpt-claude-ladder-guide/",
+      "file": "src/content/guides/ai-tools-chatgpt-claude-ladder-guide.md",
+      "group": "梯子推荐及排行榜专题",
+      "title": "AI 工具（ChatGPT / Claude / Cursor）专用梯子选购与节点地区避坑指南",
+      "intent": "指导AI工具用户选择合规干净落地地区与稳定专线",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "streaming-4k-netflix-youtube-guide",
+      "url": "/guides/streaming-4k-netflix-youtube-guide/",
+      "file": "src/content/guides/streaming-4k-netflix-youtube-guide.md",
+      "group": "梯子推荐及排行榜专题",
+      "title": "4K 流媒体（Netflix / Disney+ / YouTube）梯子选购与原生/解锁 IP 辨析",
+      "intent": "解析流媒体高带宽与IP解锁识别方法",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "remote-work-developer-ladder-guide",
+      "url": "/guides/remote-work-developer-ladder-guide/",
+      "file": "src/content/guides/remote-work-developer-ladder-guide.md",
+      "group": "梯子推荐及排行榜专题",
+      "title": "跨境远程办公与程序员 GitHub/Docker/SSH 稳定梯子配置指南",
+      "intent": "解决开发者终端SSH/Git/Docker稳定代理需求",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "student-budget-ladder-guide",
+      "url": "/guides/student-budget-ladder-guide/",
+      "file": "src/content/guides/student-budget-ladder-guide.md",
+      "group": "梯子推荐及排行榜专题",
+      "title": "学生党与轻度用户 ¥15–¥20 预算梯子选购方案与省流技巧",
+      "intent": "匹配低预算轻度用户选出¥15-¥20可行方案",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "multi-device-family-sharing-guide",
+      "url": "/guides/multi-device-family-sharing-guide/",
+      "file": "src/content/guides/multi-device-family-sharing-guide.md",
+      "group": "梯子推荐及排行榜专题",
+      "title": "家庭多设备共享与路由器透明代理梯子选购要点（并发数与带宽分配）",
+      "intent": "讲解不限设备数机场与软路由透明代理搭配",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "backup-ladder-redundancy-strategy",
+      "url": "/guides/backup-ladder-redundancy-strategy/",
+      "file": "src/content/guides/backup-ladder-redundancy-strategy.md",
+      "group": "梯子推荐及排行榜专题",
+      "title": "主力梯子 + 备用不限时梯子双线冗余配置策略与防失联方案",
+      "intent": "设计主线+不限时备用包的高可用跨境方案",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "gaming-low-latency-iepl-guide",
+      "url": "/guides/gaming-low-latency-iepl-guide/",
+      "file": "src/content/guides/gaming-low-latency-iepl-guide.md",
+      "group": "梯子推荐及排行榜专题",
+      "title": "跨服游戏与低抖动语音场景下的 IEPL 专线选择与主机加速原理",
+      "intent": "分析跨服游戏对RTT抖动与UDP转发的要求",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "mobile-commute-cellular-wifi-guide",
+      "url": "/guides/mobile-commute-cellular-wifi-guide/",
+      "file": "src/content/guides/mobile-commute-cellular-wifi-guide.md",
+      "group": "梯子推荐及排行榜专题",
+      "title": "手机端移动办公与 4G/5G/Wi-Fi 频繁切换场景梯子选购指南",
+      "intent": "分析蜂窝与Wi-Fi切换时的断流重连与节点选择",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "monthly-vs-quarterly-vs-yearly-risk",
+      "url": "/guides/monthly-vs-quarterly-vs-yearly-risk/",
+      "file": "src/content/guides/monthly-vs-quarterly-vs-yearly-risk.md",
+      "group": "机场套餐及消费研究",
+      "title": "月付、季付、半年付与年付的风险收益比分析：为什么首单不建议直接年付",
+      "intent": "量化对比各付费周期的跑路/波动风险与折扣收益",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "12-brands-entry-price-research",
+      "url": "/guides/12-brands-entry-price-research/",
+      "file": "src/content/guides/12-brands-entry-price-research.md",
+      "group": "机场套餐及消费研究",
+      "title": "12 家收录机场起步套餐价格结构与优惠码折后成本横向研究",
+      "intent": "基于核验数据横向拆解12家入门档位真实成本",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "high-traffic-500gb-1tb-research",
+      "url": "/guides/high-traffic-500gb-1tb-research/",
+      "file": "src/content/guides/high-traffic-500gb-1tb-research.md",
+      "group": "机场套餐及消费研究",
+      "title": "大流量用户（500GB–1.2TB/月）套餐梯度对比与单 GB 成本测算",
+      "intent": "分析500GB至1.2TB档位单GB价格与专线承载",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "no-refund-policy-consumer-guide",
+      "url": "/guides/no-refund-policy-consumer-guide/",
+      "file": "src/content/guides/no-refund-policy-consumer-guide.md",
+      "group": "机场套餐及消费研究",
+      "title": "机场行业“不支持退款”条款现状与消费前低成本试错指南",
+      "intent": "解读机场不退款惯例与下单前验证步骤",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "dedicated-iplc-vs-shared-plans",
+      "url": "/guides/dedicated-iplc-vs-shared-plans/",
+      "file": "src/content/guides/dedicated-iplc-vs-shared-plans.md",
+      "group": "机场套餐及消费研究",
+      "title": "共享专线套餐 vs ¥600+ 独享私人专线的适用边界与成本评估",
+      "intent": "对比普通共享专线与独享私人专线的投入产出比",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "promo-code-and-renewal-traps",
+      "url": "/guides/promo-code-and-renewal-traps/",
+      "file": "src/content/guides/promo-code-and-renewal-traps.md",
+      "group": "机场套餐及消费研究",
+      "title": "机场首购优惠码、续费原价与限时年付包的常见消费注意事项",
+      "intent": "提醒核实首购折扣与续费价格差异",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "clash-verge-rev-deep-guide",
+      "url": "/guides/clash-verge-rev-deep-guide/",
+      "file": "src/content/guides/clash-verge-rev-deep-guide.md",
+      "group": "客户端与故障排查",
+      "title": "Clash Verge Rev（Mihomo 内核）全功能深度教程：订阅、TUN、覆写与分流",
+      "intent": "提供Clash Verge Rev桌面端完整实战配置",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "shadowrocket-ios-deep-guide",
+      "url": "/guides/shadowrocket-ios-deep-guide/",
+      "file": "src/content/guides/shadowrocket-ios-deep-guide.md",
+      "group": "客户端与故障排查",
+      "title": "iOS Shadowrocket（小火箭）深度配置教程：规则分流、链式代理与省电优化",
+      "intent": "提供iOS端Shadowrocket从导入到规则优化教程",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "flclash-and-singbox-cross-platform",
+      "url": "/guides/flclash-and-singbox-cross-platform/",
+      "file": "src/content/guides/flclash-and-singbox-cross-platform.md",
+      "group": "客户端与故障排查",
+      "title": "FlClash 与 sing-box 跨平台客户端实战指南：多端同步与新协议支持",
+      "intent": "讲解支持VLESS/Hysteria 2的新一代客户端使用",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "v2rayn-windows-deep-guide",
+      "url": "/guides/v2rayn-windows-deep-guide/",
+      "file": "src/content/guides/v2rayn-windows-deep-guide.md",
+      "group": "客户端与故障排查",
+      "title": "Windows 端 v2rayN 深度使用教程：Xray/sing-box 内核切换与路由规则",
+      "intent": "讲解Windows端v2rayN多内核管理与路由设置",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "subscription-update-failure-fix",
+      "url": "/guides/subscription-update-failure-fix/",
+      "file": "src/content/guides/subscription-update-failure-fix.md",
+      "group": "客户端与故障排查",
+      "title": "订阅拉取失败、节点全部超时与 TLS 握手报错的系统化修复方案",
+      "intent": "提供订阅拉取与TLS时间误差等高频故障修复步骤",
+      "status": "pending",
+      "effectiveChars": 0
+    },
+    {
+      "slug": "campus-and-enterprise-network-fix",
+      "url": "/guides/campus-and-enterprise-network-fix/",
+      "file": "src/content/guides/campus-and-enterprise-network-fix.md",
+      "group": "客户端与故障排查",
+      "title": "校园网、公司内网限速与 UDP 阻断环境下梯子连接异常排查指南",
+      "intent": "解决内网防火墙拦截UDP/端口导致的连接问题",
+      "status": "pending",
+      "effectiveChars": 0
+    }
+  ]
+}

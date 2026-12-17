@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BrandCard from './BrandCard.astro';
+import type { BrandProfile } from '../data/brands';
+import { SITE } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  lead: string;
+  canonicalPath: string;
+  brands: BrandProfile[];
+  guideTitle: string;
+  guidePoints: string[];
+}
+
+const { title, description, h1, lead, canonicalPath, brands, guideTitle, guidePoints } = Astro.props;
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: h1,
+  numberOfItems: brands.length,
+  itemListElement: brands.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '梯子推荐榜', url: '/ranking/' },
+    { name: h1.split('：')[0], url: canonicalPath },
+  ]}
+  jsonLd={itemListSchema}
+>
+  <section class="page-intro-compact">
+    <h1>{h1}</h1>
+    <p class="intro-lead">{lead}</p>
+  </section>
+
+  <div class="brand-grid">
+    {brands.map((brand) => <BrandCard brand={brand} />)}
+  </div>
+
+  <section class="section-block glass-panel prose">
+    <h2>{guideTitle}</h2>
+    <ul>
+      {guidePoints.map((pt) => <li>{pt}</li>)}
+    </ul>
+    <p>
+      需要跨品牌对比具体月付、年付和倍率？请前往 <a href="/compare/">梯子套餐对比表</a> 或查看 <a href="/guides/">使用教程中心</a>。
+    </p>
+  </section>
+</BaseLayout>

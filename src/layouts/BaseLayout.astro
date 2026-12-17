@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+
+interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  breadcrumbs?: BreadcrumbItem[];
+  noindex?: boolean;
+  wide?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  jsonLd,
+  breadcrumbs,
+  noindex = false,
+  wide = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, SITE.domain).toString();
+
+const baseSchemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: SITE.domain + '/',
+    inLanguage: 'zh-CN',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE.domain}/search/?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.domain + '/',
+    logo: `${SITE.domain}/favicon.svg`,
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  baseSchemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: b.name,
+      item: new URL(b.url, SITE.domain).toString(),
+    })),
+  });
+}
+
+if (jsonLd) {
+  if (Array.isArray(jsonLd)) {
+    baseSchemas.push(...jsonLd);
+  } else {
+    baseSchemas.push(jsonLd);
+  }
+}
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+    )}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE.name} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {
+      baseSchemas.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body>
+    <div class="starlight-stage" aria-hidden="true">
+      <div class="nebula-orb nebula-orb-1"></div>
+      <div class="nebula-orb nebula-orb-2"></div>
+      <div class="shooting-star shooting-star-1"></div>
+      <div class="shooting-star shooting-star-2"></div>
+      <div class="shooting-star shooting-star-3"></div>
+      <canvas id="starlight-canvas"></canvas>
+    </div>
+
+    <div class="site-shell">
+      <Header currentPath={canonicalPath} />
+      <main class="main-content" id="main-content" data-pagefind-body>
+        <div class={wide ? 'container-wide' : 'container'}>
+          {
+            breadcrumbs && breadcrumbs.length > 0 && (
+              <nav class="breadcrumb" aria-label="面包屑导航">
+                {breadcrumbs.map((b, i) => (
+                  <>
+                    {i > 0 && <span aria-hidden="true">/</span>}
+                    {i === breadcrumbs.length - 1 ? (
+                      <span aria-current="page">{b.name}</span>
+                    ) : (
+                      <a href={b.url}>{b.name}</a>
+                    )}
+                  </>
+                ))}
+              </nav>
+            )
+          }
+          <slot />
+        </div>
+      </main>
+      <Footer />
+    </div>
+
+    <script>
+      import { initStarlight } from '../scripts/starlight';
+      initStarlight();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title="内容纠错 - 魔法梯子榜"
+  description="提交魔法梯子榜品牌价格、流量倍率、优惠码或协议参数的纠错反馈渠道。"
+  canonicalPath="/corrections/"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '内容纠错', url: '/corrections/' }]}
+>
+  <section class="glass-panel prose">
+    <h1>内容纠错与资料核验反馈</h1>
+    <p>由于各机场品牌的套餐价格、流量配额、优惠码有效期与退款政策会随运营调整而变化，如果您发现本站标注的某项信息已过期或存在误差，欢迎通过以下方式提交纠错：</p>
+    <ul>
+      <li>反馈邮箱：<code>{SITE.email}</code></li>
+      <li>提交时请附带：品牌名称、需要修正的字段（如月付价格 / 倍率 / 退款条款）及官网截图或公开公告链接。</li>
+    </ul>
+    <p>我们在核实后将于最近一次站点更新周期内修正对应字段，并更新该页面的「最近核验日期」。</p>
+  </section>
+</BaseLayout>

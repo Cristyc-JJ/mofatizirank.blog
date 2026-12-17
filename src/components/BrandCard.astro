@@ -1,0 +1,75 @@
+---
+import type { BrandProfile } from '../data/brands';
+
+interface Props {
+  brand: BrandProfile;
+}
+
+const { brand } = Astro.props;
+const rankLabel = String(brand.rank).padStart(2, '0');
+---
+
+<article
+  class:list={['brand-card', { 'is-featured': brand.isFeatured }]}
+  data-brand-card
+  data-categories={brand.categories.join(',')}
+  data-years={brand.years.join(',')}
+>
+  <div class="card-top">
+    <div class="card-brand-left">
+      <span class="rank-badge" aria-label={`推荐序号 ${rankLabel}`}>#{rankLabel}</span>
+      <img
+        src={brand.logo}
+        alt={`${brand.name} 官方品牌 Logo`}
+        class="brand-logo"
+        width="42"
+        height="42"
+        loading={brand.rank <= 6 ? 'eager' : 'lazy'}
+      />
+      <div class="brand-title-wrap">
+        <h2 class="brand-name">{brand.name}</h2>
+        <div class="brand-sub">{brand.isFeatured ? '商业主推入口' : '公开收录品牌'}</div>
+      </div>
+    </div>
+    {brand.isFeatured && <span class="featured-pill">★ 唯一主推</span>}
+  </div>
+
+  <p class="brand-summary">{brand.summary}</p>
+
+  <div class="card-specs">
+    <div class="spec-item">
+      <span class="spec-label">套餐起步价</span>
+      <span class="spec-value">{brand.startingPrice}</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">套餐流量</span>
+      <span class="spec-value">{brand.trafficQuota}</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">已核验线路</span>
+      <span class="spec-value">{brand.lineType}</span>
+    </div>
+    <div class="spec-item">
+      <span class="spec-label">优惠信息</span>
+      <span class="spec-value">{brand.promo.split('（')[0]}</span>
+    </div>
+  </div>
+
+  <div class="scenario-tags" aria-label="适用场景">
+    {brand.scenarios.slice(0, 3).map((tag) => <span class="scenario-tag">{tag}</span>)}
+  </div>
+
+  <div class="card-actions">
+    <a href={`/brands/${brand.slug}/`} class="btn btn-secondary">
+      查看完整资料
+    </a>
+    <a
+      href={brand.registerUrl}
+      class="btn btn-primary"
+      target="_blank"
+      rel="noopener noreferrer nofollow sponsored"
+    >
+      前往注册购买 ↗
+    </a>
+  </div>
+</article>

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const title = '梯子品牌大全｜12家机场品牌资料与官网入口汇总 - 魔法梯子榜';
+const description =
+  '完整收录边缘节点、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云、神行加速共12家机场品牌档案、套餐价格与核验信息。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '魔法梯子榜 12 家机场品牌数据库',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/brands/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌大全', url: '/brands/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="page-intro-compact">
+    <h1>梯子品牌大全：12 家机场品牌档案库</h1>
+    <p class="intro-lead">
+      集中展示本站收录的 12 家梯子与机场品牌基础信息，每家均附带独立详情页、套餐周期、流量倍率、协议兼容与待核验标注。「边缘节点」为全站唯一主推品牌。
+    </p>
+  </section>
+
+  <div class="brand-grid">
+    {BRANDS.map((brand) => <BrandCard brand={brand} />)}
+  </div>
+</BaseLayout>

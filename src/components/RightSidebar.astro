@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import { BRANDS } from '../data/brands';
+
+const featured = BRANDS[0];
+const guides = await getCollection('guides');
+---
+
+<aside class="v2-sidebar" aria-label="侧边栏推荐与榜单导航">
+  <div class="sidebar-card sidebar-featured-sticky">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <span class="featured-pill">★ 全站唯一主推</span>
+      <span class="rank-badge">#01</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <img
+        src={featured.logo}
+        alt={`${featured.name} 官方品牌 Logo`}
+        class="brand-logo"
+        width="44"
+        height="44"
+      />
+      <div>
+        <div style="font-size:17px;font-weight:800;color:var(--text-ink);">{featured.name}</div>
+        <div style="font-size:12px;color:var(--text-soft);">全线 IPLC · 1x 倍率</div>
+      </div>
+    </div>
+    <p style="margin:0 0 10px;font-size:13px;line-height:1.55;color:var(--text-muted);">
+      主打晚高峰低抖动与多终端协同，提供月付、限时年付及 100G 永久不限时包，不限设备并发。
+    </p>
+    <div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.78);border:1px solid rgba(214,181,121,0.45);margin-bottom:12px;font-size:12.5px;">
+      <div><strong>月付参考</strong>：¥22/月起（码 xk808 约 ¥17.6）</div>
+      <div><strong>年付 / 不限时</strong>：¥98/年 · ¥100/100G</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <a
+        href={featured.registerUrl}
+        class="btn btn-primary"
+        target="_blank"
+        rel="noopener noreferrer nofollow sponsored"
+      >
+        前往注册购买 ↗
+      </a>
+      <a href={`/brands/${featured.slug}/`} class="btn btn-secondary">
+        查看品牌档案
+      </a>
+    </div>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>年度与分类榜单</h3>
+    <ul class="sidebar-link-list">
+      <li><a href="/2027/"><span>2027梯子推荐</span><span>→</span></a></li>
+      <li><a href="/2026/"><span>2026梯子推荐</span><span>→</span></a></li>
+      <li><a href="/ranking/stable/"><span>稳定梯子榜</span><span>→</span></a></li>
+      <li><a href="/ranking/cheap/"><span>便宜梯子榜</span><span>→</span></a></li>
+      <li><a href="/ranking/high-speed/"><span>高速梯子榜</span><span>→</span></a></li>
+      <li><a href="/ranking/value/"><span>性价比梯子榜</span><span>→</span></a></li>
+    </ul>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>魔法上网知识学院</h3>
+    <ul class="sidebar-link-list">
+      <li><a href="/knowledge/"><span>八大科普专栏总览</span><span>→</span></a></li>
+      <li><a href="/knowledge/#cat-1"><span>基础概念与专线线路</span><span>→</span></a></li>
+      <li><a href="/knowledge/#cat-3"><span>代理协议（SS/Trojan/VLESS）</span><span>→</span></a></li>
+      <li><a href="/knowledge/#cat-5"><span>网络安全与流量倍率</span><span>→</span></a></li>
+      <li><a href="/knowledge/#cat-7"><span>客户端与故障诊断</span><span>→</span></a></li>
+    </ul>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>热门魔法上网文章</h3>
+    <ul class="sidebar-link-list">
+      {
+        guides.map((g) => (
+          <li>
+            <a href={`/guides/${g.id}/`}>
+              <span>{g.data.title.split('：')[0]}</span>
+              <span>→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="sidebar-card">
+    <h3>常见问题与对比</h3>
+    <ul class="sidebar-link-list">
+      <li><a href="/faq/"><span>梯子常见问题（FAQ）</span><span>→</span></a></li>
+      <li><a href="/compare/"><span>12家套餐价格对比</span><span>→</span></a></li>
+      <li><a href="/magic-internet/"><span>魔法上网工具入门</span><span>→</span></a></li>
+    </ul>
+  </div>
+</aside>

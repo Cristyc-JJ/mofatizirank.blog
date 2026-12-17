@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides')).sort((a, b) =>
+  b.data.updatedDate.localeCompare(a.data.updatedDate)
+);
+
+const title = '使用教程｜梯子选购、客户端配置与魔法上网指南 - 魔法梯子榜';
+const description =
+  '魔法梯子榜使用教程中心：包含 2026–2027 梯子选购核心指南、Clash Verge Rev/Shadowrocket 客户端教程、协议百科与故障排查。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/guides/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '使用教程', url: '/guides/' },
+  ]}
+>
+  <section class="page-intro-compact">
+    <h1>使用教程：魔法上网配置与科学上网知识库</h1>
+    <p class="intro-lead">
+      每篇文章均提供完整可执行的配置步骤与核验方法，帮助你从选购机场到完成客户端导入、分流设置与日常故障排查。
+    </p>
+  </section>
+
+  <div class="brand-grid">
+    {
+      guides.map((g) => (
+        <article class="brand-card">
+          <div class="card-top">
+            <span class="badge-muted">{g.data.category}</span>
+            <span class="brand-sub">更新：{g.data.updatedDate}</span>
+          </div>
+          <h2 class="brand-name" style="font-size:18px;">{g.data.title}</h2>
+          <p class="brand-summary">{g.data.summary}</p>
+          <div class="card-actions" style="grid-template-columns:1fr;">
+            <a href={`/guides/${g.id}/`} class="btn btn-primary">
+              阅读完整教程 →
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</BaseLayout>

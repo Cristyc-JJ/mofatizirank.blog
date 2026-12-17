@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const title = '魔法梯子｜科学上网工具选购方法、协议与专线解析 - 魔法梯子榜';
+const description =
+  '深度解析魔法梯子的线路架构（IPLC/IEPL/BGP）、传输协议（SS/Trojan/VLESS/Hysteria 2）、流量倍率与 12 家机场品牌对比。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/magic-ladder/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '魔法梯子', url: '/magic-ladder/' },
+  ]}
+>
+  <section class="page-intro-compact">
+    <h1>魔法梯子：科学上网工具架构与理性选购方法</h1>
+    <p class="intro-lead">
+      市面上的“魔法梯子”在价格、倍率、协议和线路品质上差异显著。掌握核心指标，才能在 2026–2027 年避免无效试错。
+    </p>
+  </section>
+
+  <section class="glass-panel prose">
+    <h2>一、如何识别优质魔法梯子</h2>
+    <ul>
+      <li><strong>看线路入口</strong>：国内 BGP 多线入口搭配 IPLC/IEPL 专线转发，能在晚高峰保持较低抖动。</li>
+      <li><strong>看流量倍率</strong>：全节点 1x 倍率计费比隐藏高倍率节点更省流量。</li>
+      <li><strong>看协议生态</strong>：支持 Shadowsocks、Trojan、VLESS 或 Hysteria 2 等标准协议，避免绑定封闭私有客户端。</li>
+    </ul>
+
+    <h2>二、收录的 12 家魔法梯子快速直达</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+      {
+        BRANDS.map((b) => (
+          <a href={`/brands/${b.slug}/`} class="btn btn-secondary">
+            #{String(b.rank).padStart(2, '0')} {b.name}
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

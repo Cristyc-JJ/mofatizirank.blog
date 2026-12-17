@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title="更新记录 - 魔法梯子榜"
+  description="魔法梯子榜（mofatizirank.blog）建站与资料核验更新日志。"
+  canonicalPath="/changelog/"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '更新记录', url: '/changelog/' }]}
+>
+  <section class="glass-panel prose">
+    <h1>站点更新记录</h1>
+    <ul>
+      <li>
+        <strong>{SITE.lastUpdated} · 第一阶段全站正式上线</strong>：完成月光繁星原创视觉系统构建，收录 12 家机场品牌完整档案与本地 Logo 素材，上线首页排行榜、2026/2027 年度专题、四大分类榜单、套餐对比表、使用教程库、FAQ、Pagefind 搜索、RSS 及全站基础 SEO 结构化数据。
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

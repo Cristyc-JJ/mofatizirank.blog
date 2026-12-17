@@ -1,0 +1,20 @@
+---
+import RankingListPage from '../../components/RankingListPage.astro';
+import { BRANDS } from '../../data/brands';
+
+const list = BRANDS.filter((b) => b.categories.includes('high-speed'));
+---
+
+<RankingListPage
+  title="高速梯子推荐｜大流量档位与IPLC/IEPL专线机场榜 - 魔法梯子榜"
+  description="高速梯子推荐榜：面向 4K 流媒体观影、大文件同步与低延迟场景，汇总提供大流量梯度与 IPLC/IEPL 专线架构的机场品牌。"
+  h1="高速梯子推荐：专线传输与大流量梯队"
+  lead="针对高清视频、云端开发同步及跨区协作等高带宽需求，整理采用全线 IPLC/IEPL 专线或提供 500GB–1.2TB 大流量档位的品牌。"
+  canonicalPath="/ranking/high-speed/"
+  brands={list}
+  guideTitle="影响实际下载速度的三个本地因素"
+  guidePoints={[
+    '本地宽带上行/下行带宽与路由器 Wi-Fi 吞吐会直接决定最终测速上限。',
+    '在本地网络丢包率较高时，可优先尝试支持 Hysteria 2 协议的节点或切换近距离香港/日本落地。',
+  ]}
+/>

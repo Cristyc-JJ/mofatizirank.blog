@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const title = '梯子推荐榜｜按稳定、便宜、性价比与高速分类榜单导航 - 魔法梯子榜';
+const description =
+  '魔法梯子榜分类总览：提供稳定梯子推荐、便宜梯子推荐、性价比梯子推荐与高速梯子推荐四大细分榜单，快速匹配不同预算与网络需求。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/ranking/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '梯子推荐榜', url: '/ranking/' },
+  ]}
+>
+  <section class="page-intro-compact">
+    <h1>梯子推荐榜：按核心需求分类选购</h1>
+    <p class="intro-lead">
+      不同用户的预算、流量需求与网络环境差异较大。本站将 12 家收录品牌按稳定性、低价入门、综合性价比和高速专线四个维度拆分为独立子榜单。
+    </p>
+  </section>
+
+  <div class="quick-links-grid" style="margin-bottom:24px;">
+    <a href="/ranking/stable/" class="quick-link-card">
+      <strong>稳定梯子推荐榜</strong>
+      <span>聚焦全线 IPLC / IEPL 专线与双入口冗余架构</span>
+    </a>
+    <a href="/ranking/cheap/" class="quick-link-card">
+      <strong>便宜梯子推荐榜</strong>
+      <span>¥15–¥18/月低门槛入门与轻量年付包</span>
+    </a>
+    <a href="/ranking/value/" class="quick-link-card">
+      <strong>性价比梯子推荐榜</strong>
+      <span>兼顾 1x 流量倍率、多设备与单 GB 成本</span>
+    </a>
+    <a href="/ranking/high-speed/" class="quick-link-card">
+      <strong>高速梯子推荐榜</strong>
+      <span>面向 4K 流媒体、大流量下载与低丢包专线</span>
+    </a>
+  </div>
+
+  <section class="glass-panel">
+    <h2 style="margin-top:0;">12 家收录品牌快速总览</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>序号</th>
+            <th>品牌</th>
+            <th>核心定位</th>
+            <th>起步月付</th>
+            <th>线路架构</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            BRANDS.map((b) => (
+              <tr>
+                <td>#{String(b.rank).padStart(2, '0')}</td>
+                <td><a href={`/brands/${b.slug}/`}><strong>{b.name}</strong></a></td>
+                <td>{b.positioning}</td>
+                <td>{b.startingPrice}</td>
+                <td>{b.lineType}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

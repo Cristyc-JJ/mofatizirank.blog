@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+---
+
+<BaseLayout
+  title="HTML 网站地图（Sitemap） - 魔法梯子榜"
+  description="魔法梯子榜全站页面目录索引，包含首页、年度榜单、分类榜单、12家品牌档案、使用教程与站点规范页面。"
+  canonicalPath="/sitemap/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '网站地图', url: '/sitemap/' },
+  ]}
+>
+  <section class="page-intro-compact">
+    <h1>全站网站地图（HTML Sitemap）</h1>
+    <p class="intro-lead">方便访客与搜索引擎快速浏览魔法梯子榜的所有正式栏目与档案页面。</p>
+  </section>
+
+  <section class="glass-panel prose">
+    <h2>核心栏目与专题</h2>
+    <ul>
+      <li><a href="/">首页：2026梯子推荐与2027梯子推荐榜</a></li>
+      <li><a href="/2027/">2027梯子推荐选购指南</a></li>
+      <li><a href="/2026/">2026梯子推荐榜单</a></li>
+      <li><a href="/ranking/">梯子推荐榜总览</a></li>
+      <li><a href="/ranking/stable/">稳定梯子推荐</a></li>
+      <li><a href="/ranking/cheap/">便宜梯子推荐</a></li>
+      <li><a href="/ranking/value/">性价比梯子推荐</a></li>
+      <li><a href="/ranking/high-speed/">高速梯子推荐</a></li>
+      <li><a href="/magic-internet/">魔法上网指南</a></li>
+      <li><a href="/magic-ladder/">魔法梯子选购</a></li>
+      <li><a href="/knowledge/">魔法上网知识学院</a></li>
+      <li><a href="/compare/">12家梯子套餐对比</a></li>
+      <li><a href="/faq/">梯子常见问题（FAQ）</a></li>
+      <li><a href="/rss.xml">RSS 订阅源</a> / <a href="/sitemap-index.xml">XML Sitemap</a></li>
+    </ul>
+
+    <h2>12 家机场品牌档案</h2>
+    <ul>
+      <li><a href="/brands/">梯子品牌大全</a></li>
+      {BRANDS.map((b) => <li><a href={`/brands/${b.slug}/`}>#{String(b.rank).padStart(2, '0')} {b.name}</a></li>)}
+    </ul>
+
+    <h2>使用教程与知识文章</h2>
+    <ul>
+      <li><a href="/guides/">使用教程中心</a></li>
+      {guides.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}
+    </ul>
+
+    <h2>站点信息与规范</h2>
+    <ul>
+      <li><a href="/about/">关于我们</a></li>
+      <li><a href="/privacy/">隐私政策</a></li>
+      <li><a href="/terms/">服务条款</a></li>
+      <li><a href="/disclaimer/">免责声明</a></li>
+      <li><a href="/corrections/">内容纠错</a></li>
+      <li><a href="/changelog/">更新记录</a></li>
+    </ul>
+  </section>
+</BaseLayout>

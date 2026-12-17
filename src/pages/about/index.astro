@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout
+  title="关于我们 - 魔法梯子榜"
+  description="了解魔法梯子榜（mofatizirank.blog）的建站原则、商业推广披露机制、品牌资料核验标准与内容编辑规范。"
+  canonicalPath="/about/"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '关于我们', url: '/about/' }]}
+>
+  <section class="glass-panel prose">
+    <h1>关于魔法梯子榜</h1>
+    <p><strong>魔法梯子榜（{SITE.domain}）</strong>是一个专注于整理梯子与机场品牌公开档案、套餐价格梯度、流量倍率与客户端教程的独立中文资料站点。</p>
+    <h2>核心原则</h2>
+    <ul>
+      <li><strong>商业披露透明</strong>：「边缘节点」为本站唯一主推品牌，固定位于第一展示位；其余 11 家品牌按收录档案完整展示，不设置第二主推。商业推荐顺序不代表客观性能排名。</li>
+      <li><strong>真实核验标注</strong>：所有价格、流量与协议信息均注明参考来源与最近核验日期（{SITE.lastUpdated}），未在公开渠道确认的字段均明确标注为「待核验」。</li>
+      <li><strong>拒绝虚假评测</strong>：本站不编造测速跑分、不虚构用户评分（AggregateRating），也不提前伪造尚未发生的 2027 年历史测试结论。</li>
+    </ul>
+  </section>
+</BaseLayout>

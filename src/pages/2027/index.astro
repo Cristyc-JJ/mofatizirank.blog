@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const title = '2027梯子推荐｜面向2027年的魔法梯子选购指南与品牌规划 - 魔法梯子榜';
+const description =
+  '2027梯子推荐选购指南：基于当前已核验的专线架构、1x倍率规则、VLESS/Hysteria 2协议演进与预算分配原则，帮助提前规划2027年稳定魔法上网方案。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2027梯子推荐选购清单',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/2027/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '2027梯子推荐', url: '/2027/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="page-intro-compact">
+    <h1>2027梯子推荐：面向 2027 年的魔法梯子选购指南</h1>
+    <p class="intro-lead">
+      本专题立足 2026 年末已核验的 12 家机场公开资料，面向 2027 年的跨网稳定访问、AI 工具协同与协议升级需求提供选购规划建议（不虚构尚未发生的未来测试结果）。
+    </p>
+  </section>
+
+  <section class="glass-panel prose" style="margin-bottom:20px;">
+    <h2>2027 年挑选梯子服务的三个关键方向</h2>
+    <ul>
+      <li><strong>优先专线架构（IPLC / IEPL）</strong>：随着晚高峰公网拥塞加剧，具备双入口冗余或全线 IPLC/IEPL 专线的品牌（如唯一主推 <a href="/brands/bianyuan-jiedian/">边缘节点</a>）在连续性上更具参考价值。</li>
+      <li><strong>关注现代协议与通用客户端兼容</strong>：支持 VLESS、Trojan、Hysteria 2 并兼容 Mihomo / sing-box 内核的机场，在 2027 年的跨平台维护上更省心。</li>
+      <li><strong>控制长周期风险</strong>：即便计划在 2027 年长期使用，也建议先用月付或低门槛年付（如 ¥89–¥98/年档位）实测本地网络后再续费。</li>
+    </ul>
+  </section>
+
+  <div class="brand-grid">
+    {BRANDS.map((brand) => <BrandCard brand={brand} />)}
+  </div>
+</BaseLayout>

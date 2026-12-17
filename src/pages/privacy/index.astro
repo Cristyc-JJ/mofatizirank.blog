@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="隐私政策 - 魔法梯子榜"
+  description="魔法梯子榜隐私政策说明：纯静态站点架构，不强制注册登录，不收集敏感个人身份信息。"
+  canonicalPath="/privacy/"
+  breadcrumbs={[{ name: '首页', url: '/' }, { name: '隐私政策', url: '/privacy/' }]}
+>
+  <section class="glass-panel prose">
+    <h1>隐私政策</h1>
+    <p>魔法梯子榜（mofatizirank.blog）采用静态网页架构构建，无需访客注册账号即可浏览全站品牌档案与使用教程。</p>
+    <ul>
+      <li>本站不主动收集您的姓名、手机号或支付账号信息。</li>
+      <li>站内搜索功能由本地静态索引（Pagefind）在浏览器端完成检索，不会将您的检索记录上传至第三方分析后台。</li>
+      <li>当您点击跳转至第三方机场官网时，请独立阅读对应服务商自身的隐私与退款条款。</li>
+    </ul>
+  </section>
+</BaseLayout>

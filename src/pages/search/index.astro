@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="站内搜索｜检索12家机场品牌、套餐与使用教程 - 魔法梯子榜"
+  description="通过 Pagefind 静态搜索引擎快速检索魔法梯子榜收录的 12 家机场品牌、套餐价格、协议百科与常见问题。"
+  canonicalPath="/search/"
+  noindex={true}
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '站内搜索', url: '/search/' },
+  ]}
+>
+  <section class="page-intro-compact">
+    <h1>全站搜索</h1>
+    <p class="intro-lead">
+      输入品牌名称（如“边缘节点”“极连云”“光年梯”）、协议名称（如“VLESS”“Hysteria 2”）或关键词即可即时检索全站资料。
+    </p>
+  </section>
+
+  <section class="glass-panel">
+    <div id="pagefind-search"></div>
+    <p id="search-fallback" class="brand-sub" style="margin-top:12px;">
+      提示：全站静态索引在执行 <code>npm run build</code> 后生成；若当前处于纯 dev 模式，请先构建一次或直接访问 <a href="/brands/">品牌大全</a>。
+    </p>
+  </section>
+
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script src="/pagefind/pagefind-ui.js" is:inline></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof PagefindUI !== 'undefined') {
+        new PagefindUI({ element: '#pagefind-search', showSubResults: true, resetStyles: false });
+        const fb = document.getElementById('search-fallback');
+        if (fb) fb.style.display = 'none';
+      }
+    });
+  </script>
+</BaseLayout>

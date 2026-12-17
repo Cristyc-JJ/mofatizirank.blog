@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="moonGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EEE8FF" />
+      <stop offset="55%" stop-color="#7052CF" />
+      <stop offset="100%" stop-color="#D6B579" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#F9F8FF" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#7052CF" stroke-opacity="0.24" stroke-width="2" />
+  <path d="M37 16c-9.9 0-18 8.1-18 18s8.1 18 18 18c3.6 0 7-1.1 9.8-3-6.4-.8-11.4-6.3-11.4-13s5-12.2 11.4-13c-2.8-1.9-6.2-3-9.8-3Z" fill="url(#moonGrad)" />
+  <path d="M46 18l1.6 3.8L51.5 23l-3.9 1.2L46 28l-1.6-3.8L40.5 23l3.9-1.2L46 18Z" fill="#D6B579" />
+</svg>

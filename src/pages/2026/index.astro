@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BrandCard from '../../components/BrandCard.astro';
+import { BRANDS } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+const title = '2026梯子推荐｜12家机场品牌核验资料与实用榜单 - 魔法梯子榜';
+const description =
+  '2026梯子推荐专题：汇总 2026 年已核验的 12 家机场品牌套餐价格、1x 流量倍率、IPLC/IEPL 专线与新手指引，辅助当前即时选购。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026梯子推荐榜单',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: `${SITE.domain}/brands/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/2026/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '2026梯子推荐', url: '/2026/' },
+  ]}
+  jsonLd={jsonLd}
+>
+  <section class="page-intro-compact">
+    <h1>2026梯子推荐：12 家机场品牌核验档案汇总</h1>
+    <p class="intro-lead">
+      面向 2026 年当前周期的梯子推荐榜单，完整收录 12 家机场的月付起步价、优惠码与线路类型。「边缘节点」为全站唯一主推品牌，商业展示顺序不代表客观性能排名。
+    </p>
+  </section>
+
+  <div class="brand-grid">
+    {BRANDS.map((brand) => <BrandCard brand={brand} />)}
+  </div>
+</BaseLayout>

@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const title = '梯子套餐对比｜12家机场月付、年付、流量与倍率横向对照 - 魔法梯子榜';
+const description =
+  '横向对比 12 家机场品牌的月付起步价、年付价格、流量配额、流量倍率、线路协议、设备限制与退款政策，辅助筛选最适合自己的梯子套餐。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/compare/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '套餐对比', url: '/compare/' },
+  ]}
+>
+  <section class="page-intro-compact">
+    <h1>梯子套餐对比：12 家机场价格、流量与倍率横向对照表</h1>
+    <p class="intro-lead">
+      集中对比 12 家收录品牌的月付起步价、年付参考、流量额度、流量倍率、线路类型与设备限制。未在公开渠道确认的字段已明确标注「待核验」。
+    </p>
+  </section>
+
+  <section class="glass-panel">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>序号</th>
+            <th>品牌名称</th>
+            <th>起步月付</th>
+            <th>年付参考</th>
+            <th>流量额度</th>
+            <th>流量倍率</th>
+            <th>线路类型</th>
+            <th>设备限制</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            BRANDS.map((b) => (
+              <tr>
+                <td>#{String(b.rank).padStart(2, '0')}</td>
+                <td>
+                  <a href={`/brands/${b.slug}/`}>
+                    <strong>{b.name}</strong>
+                  </a>
+                  {b.isFeatured && <span class="badge-muted" style="margin-left:6px;">主推</span>}
+                </td>
+                <td>{b.startingPrice}</td>
+                <td>{b.yearlyPrice}</td>
+                <td>{b.trafficQuota}</td>
+                <td>{b.trafficMultiplier}</td>
+                <td>{b.lineType}</td>
+                <td>{b.deviceLimit}</td>
+                <td>
+                  <a
+                    href={b.registerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow sponsored"
+                  >
+                    官网注册 ↗
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-block glass-panel prose">
+    <h2>套餐对比阅读提示</h2>
+    <ul>
+      <li><strong>先看倍率再看单价</strong>：标称 1x 倍率的品牌（如边缘节点、极连云、光年梯）按 1:1 扣除流量；标注待核验的品牌请在官网节点列表中确认各节点倍率。</li>
+      <li><strong>善用月付试错</strong>：多家机场明确标注不提供退款服务，建议先以月付最低档测试本地宽带晚高峰表现。</li>
+    </ul>
+  </section>
+</BaseLayout>

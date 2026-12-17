@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS, type BrandProfile } from '../../data/brands';
+import { SITE } from '../../data/site';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandProfile;
+}
+
+const { brand } = Astro.props;
+const title = `${brand.name}资料与套餐价格（2026–2027核验档案） - 魔法梯子榜`;
+const description = `${brand.name}品牌详情：${brand.lineType}，起步价 ${brand.startingPrice}，流量 ${brand.trafficQuota}，含月付/年付套餐、协议支持、使用限制、退款说明与优惠信息。`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: `${brand.name}品牌档案与套餐资料`,
+  description,
+  dateModified: brand.lastVerified,
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={`/brands/${brand.slug}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '品牌大全', url: '/brands/' },
+    { name: brand.name, url: `/brands/${brand.slug}/` },
+  ]}
+  jsonLd={articleSchema}
+>
+  <article class="glass-panel prose">
+    <div class="card-top" style="margin-bottom: 14px;">
+      <div class="card-brand-left">
+        <span class="rank-badge">#{String(brand.rank).padStart(2, '0')}</span>
+        <img
+          src={brand.logo}
+          alt={`${brand.name} 官方品牌 Logo`}
+          class="brand-logo"
+          width="54"
+          height="54"
+          style="width:54px;height:54px;"
+        />
+        <div>
+          <h1 style="margin:0;font-size:clamp(22px,2.8vw,28px);">{brand.name}</h1>
+          <div class="brand-sub">{brand.positioning}</div>
+        </div>
+      </div>
+      {brand.isFeatured && <span class="featured-pill">★ 全站唯一主推</span>}
+    </div>
+
+    <p>{brand.summary}</p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px;">
+      <a
+        href={brand.registerUrl}
+        class="btn btn-primary"
+        target="_blank"
+        rel="noopener noreferrer nofollow sponsored"
+      >
+        前往 {brand.name} 官网注册购买 ↗
+      </a>
+      <a href="/compare/" class="btn btn-secondary">加入全站套餐对比</a>
+      <a href="/" class="btn btn-secondary">返回梯子推荐榜</a>
+    </div>
+
+    <h2>一、核心参数与核验档案</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <tbody>
+          <tr>
+            <th>套餐起步价</th>
+            <td>{brand.startingPrice}</td>
+            <th>年付参考价</th>
+            <td>{brand.yearlyPrice}</td>
+          </tr>
+          <tr>
+            <th>流量额度</th>
+            <td>{brand.trafficQuota}</td>
+            <th>流量倍率</th>
+            <td>{brand.trafficMultiplier}</td>
+          </tr>
+          <tr>
+            <th>流量重置规则</th>
+            <td>{brand.resetRule}</td>
+            <th>设备限制</th>
+            <td>{brand.deviceLimit}</td>
+          </tr>
+          <tr>
+            <th>线路架构</th>
+            <td>{brand.lineType}</td>
+            <th>支持协议</th>
+            <td>{brand.protocols.join(' / ')}</td>
+          </tr>
+          <tr>
+            <th>节点地区</th>
+            <td>{brand.nodeRegions}</td>
+            <th>兼容客户端</th>
+            <td>{brand.clients.join('、')}</td>
+          </tr>
+          <tr>
+            <th>优惠信息</th>
+            <td>{brand.promo}</td>
+            <th>最近核验日期</th>
+            <td>{brand.lastVerified}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>二、套餐价格明细（月付 / 年付 / 一次性）</h2>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>套餐名称</th>
+            <th>月付</th>
+            <th>季付</th>
+            <th>半年付</th>
+            <th>年付</th>
+            <th>一次性</th>
+            <th>流量额度</th>
+            <th>倍率</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            brand.plans.map((p) => (
+              <tr>
+                <td><strong>{p.name}</strong></td>
+                <td>{p.monthly || '—'}</td>
+                <td>{p.quarterly || '—'}</td>
+                <td>{p.halfYearly || '—'}</td>
+                <td>{p.yearly || '—'}</td>
+                <td>{p.oneTime || '—'}</td>
+                <td>{p.traffic}</td>
+                <td>{p.multiplier}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <h2>三、使用优势与使用限制</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+      <div>
+        <h3>主要优势</h3>
+        <ul>
+          {brand.pros.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div>
+        <h3>使用限制与注意事项</h3>
+        <ul>
+          {brand.cons.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <h2>四、售后及退款信息</h2>
+    <p>{brand.refundPolicy}</p>
+
+    <h2>五、{brand.name} 常见问题（FAQ）</h2>
+    {
+      brand.faqs.map((f) => (
+        <div style="margin-bottom:12px;">
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </div>
+      ))
+    }
+
+    <h2>六、数据来源与核验声明</h2>
+    <p>{brand.verificationNote}</p>
+    <ul>
+      {brand.sources.map((src) => <li>参考来源：{src}</li>)}
+    </ul>
+  </article>
+</BaseLayout>

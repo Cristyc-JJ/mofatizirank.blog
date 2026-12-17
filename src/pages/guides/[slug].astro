@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+
+const title = `${entry.data.title} - ${SITE.name}`;
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.pubDate,
+  dateModified: entry.data.updatedDate,
+  author: { '@type': 'Organization', name: SITE.name },
+  publisher: { '@type': 'Organization', name: SITE.name },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={entry.data.description}
+  canonicalPath={`/guides/${entry.id}/`}
+  ogType="article"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '使用教程', url: '/guides/' },
+    { name: entry.data.title, url: `/guides/${entry.id}/` },
+  ]}
+  jsonLd={articleSchema}
+>
+  <article class="glass-panel prose">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+      <span class="badge-muted">{entry.data.category}</span>
+      <span class="brand-sub">发布：{entry.data.pubDate} · 核验更新：{entry.data.updatedDate}</span>
+    </div>
+    <h1 style="margin:0 0 14px;font-size:clamp(22px,2.8vw,28px);">{entry.data.title}</h1>
+    <p class="intro-lead" style="margin-bottom:18px;">{entry.data.summary}</p>
+    <hr style="border:none;border-top:1px solid rgba(112,82,207,0.14);margin:16px 0 20px;" />
+    <Content />
+  </article>
+</BaseLayout>

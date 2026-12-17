@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) - 魔法梯子榜"
+  description="抱歉，你访问的页面不存在。请返回魔法梯子榜首页查看 2026–2027 梯子推荐与 12 家机场品牌档案。"
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="glass-panel prose" style="text-align:center;padding:42px 24px;">
+    <h1 style="margin-top:0;">404 — 星轨偏离，页面未找到</h1>
+    <p>你访问的链接可能已调整或拼写有误。你可以通过以下入口继续浏览：</p>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:18px;">
+      <a href="/" class="btn btn-primary">返回魔法梯子榜首页</a>
+      <a href="/brands/" class="btn btn-secondary">查看 12 家品牌大全</a>
+      <a href="/search/" class="btn btn-secondary">站内搜索</a>
+    </div>
+  </section>
+</BaseLayout>

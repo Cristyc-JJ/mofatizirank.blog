@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { KNOWLEDGE_CATEGORIES, SITE } from '../../data/site';
+
+const articles = await getCollection('knowledge');
+const title = '魔法上网知识学院｜八大技术分类与深度科普百科 - 魔法梯子榜';
+const description =
+  '魔法上网知识学院系统整理基础概念、网络线路、代理协议、网络性能、网络安全、机场套餐与流量知识、客户端使用及故障诊断八大科普专栏。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/knowledge/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '魔法上网知识学院', url: '/knowledge/' },
+  ]}
+>
+  <section class="page-intro-compact">
+    <h1>魔法上网知识学院：八大技术专栏与科普百科</h1>
+    <p class="intro-lead">
+      面向 2026–2027 年科学上网用户的系统化知识库。每篇科普文章均围绕独立技术主题展开，提供准确的定义、RFC/官方文档参考、可核验参数边界以及对应的梯子选购专题入口。
+    </p>
+  </section>
+
+  <div class="category-strip-grid">
+    {
+      KNOWLEDGE_CATEGORIES.map((cat, idx) => {
+        const list = articles.filter((a) => a.data.category === cat.id);
+        return (
+          <section class="category-strip-box" id={`cat-${idx + 1}`}>
+            <div class="category-strip-head">
+              <h2 style="margin:0;font-size:17px;color:var(--text-ink);">
+                第{idx + 1}类：{cat.id}
+              </h2>
+              <span class="badge-muted">{list.length} 篇</span>
+            </div>
+            <p style="margin:0 0 12px;font-size:13.5px;color:var(--text-muted);">{cat.desc}</p>
+            {list.length > 0 ? (
+              <div class="mini-brand-list">
+                {list.map((art) => (
+                  <div class="mini-brand-item">
+                    <a href={`/knowledge/${art.id}/`}><strong>{art.data.title}</strong></a>
+                    <span class="brand-sub">{art.data.updatedDate}</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p class="brand-sub" style="margin:0;">该分类深度科普文章正在按批次撰写核验中，敬请留意更新记录（最近核验：{SITE.lastUpdated}）。</p>
+            )}
+          </section>
+        );
+      })
+    }
+  </div>
+</BaseLayout>

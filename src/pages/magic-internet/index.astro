@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const title = '魔法上网｜魔法上网工具、客户端配置与安全使用指南 - 魔法梯子榜';
+const description =
+  '全面整理魔法上网的基础原理、主流桌面与移动端客户端（Clash Verge Rev、Shadowrocket、sing-box）配置步骤及常见问题排查方法。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/magic-internet/"
+  breadcrumbs={[
+    { name: '首页', url: '/' },
+    { name: '魔法上网', url: '/magic-internet/' },
+  ]}
+>
+  <section class="page-intro-compact">
+    <h1>魔法上网：工具选择、客户端配置与基础指南</h1>
+    <p class="intro-lead">
+      “魔法上网”通常指通过合规兼容的代理客户端导入机场订阅节点，从而稳定访问海外学术资料、AI 工具、开发者文档与跨境办公服务。
+    </p>
+  </section>
+
+  <section class="glass-panel prose">
+    <h2>一、新手完成魔法上网只需三步</h2>
+    <ol>
+      <li><strong>选择透明公开的服务商</strong>：可在 <a href="/">魔法梯子推荐榜</a> 或 <a href="/compare/">套餐对比表</a> 中挑选月付起步的方案（如唯一主推 <a href="/brands/bianyuan-jiedian/">边缘节点</a>）。</li>
+      <li><strong>安装通用开源/商店客户端</strong>：Windows/macOS 推荐 Clash Verge Rev 或 FlClash，iOS 推荐 Shadowrocket，Android 推荐 Clash Meta for Android。</li>
+      <li><strong>导入订阅并启用规则分流</strong>：复制官网订阅链接到客户端，选择“规则模式（Rule）”后开启系统代理即可使用。</li>
+    </ol>
+
+    <h2>二、精选魔法上网教程文档</h2>
+    <div class="quick-links-grid" style="margin-top:12px;">
+      {
+        guides.map((g) => (
+          <a href={`/guides/${g.id}/`} class="quick-link-card">
+            <strong>{g.data.title}</strong>
+            <span>{g.data.category} · {g.data.updatedDate}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>
