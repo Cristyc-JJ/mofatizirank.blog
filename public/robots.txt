@@ -1,4 +1,11 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 User-agent: *
 Allow: /
 
+Sitemap: https://mofatizirank.blog/sitemap.xml
 Sitemap: https://mofatizirank.blog/sitemap-index.xml

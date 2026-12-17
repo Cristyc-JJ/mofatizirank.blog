@@ -57,7 +57,9 @@ assert(featuredMatches.length >= 1 && featuredMatches.length <= 4, `Expected fea
 
 const requiredFiles = [
   'robots.txt',
+  'sitemap.xml',
   'sitemap-index.xml',
+  'sitemap-0.xml',
   'rss.xml',
   '404.html',
   'pagefind/pagefind.js',
