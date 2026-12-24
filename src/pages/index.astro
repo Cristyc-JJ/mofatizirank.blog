@@ -133,6 +133,7 @@ const homeFaqs = [
                   <a href={`/brands/${b.slug}/`} class="btn btn-secondary" style="padding:6px 8px;font-size:12.5px;">资料</a>
                   <a
                     href={b.registerUrl}
+                    data-random-urls={b.registerUrls ? JSON.stringify(b.registerUrls) : undefined}
                     class="btn btn-primary"
                     target="_blank"
                     rel="noopener noreferrer nofollow sponsored"
@@ -226,6 +227,7 @@ const homeFaqs = [
                 <div class="long-rank-actions">
                   <a
                     href={b.registerUrl}
+                    data-random-urls={b.registerUrls ? JSON.stringify(b.registerUrls) : undefined}
                     class="btn btn-primary"
                     target="_blank"
                     rel="noopener noreferrer nofollow sponsored"

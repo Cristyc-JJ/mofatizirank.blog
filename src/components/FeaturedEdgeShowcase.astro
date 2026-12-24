@@ -37,6 +37,7 @@ const edge = BRANDS[0];
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a
           href={edge.registerUrl}
+          data-random-urls={edge.registerUrls ? JSON.stringify(edge.registerUrls) : undefined}
           class="btn btn-primary"
           target="_blank"
           rel="noopener noreferrer nofollow sponsored"

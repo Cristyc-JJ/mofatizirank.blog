@@ -149,6 +149,27 @@ if (jsonLd) {
     <script>
       import { initStarlight } from '../scripts/starlight';
       initStarlight();
+
+      function pickRandomUrl(raw: string): string | null {
+        try {
+          const urls = JSON.parse(raw);
+          if (Array.isArray(urls) && urls.length > 0) {
+            return urls[Math.floor(Math.random() * urls.length)];
+          }
+        } catch {}
+        return null;
+      }
+
+      document.querySelectorAll<HTMLAnchorElement>('a[data-random-urls]').forEach((el) => {
+        const raw = el.getAttribute('data-random-urls');
+        if (!raw) return;
+        const initial = pickRandomUrl(raw);
+        if (initial) el.href = initial;
+        el.addEventListener('click', () => {
+          const next = pickRandomUrl(raw);
+          if (next) el.href = next;
+        });
+      });
     </script>
   </body>
 </html>

@@ -29,6 +29,7 @@ export interface BrandProfile {
   isFeatured: boolean;
   logo: string;
   registerUrl: string;
+  registerUrls?: string[];
   summary: string;
   positioning: string;
   startingPrice: string;
@@ -62,7 +63,12 @@ export const BRANDS: BrandProfile[] = [
     name: '边缘节点',
     isFeatured: true,
     logo: '/images/brands/bianyuan-jiedian.webp',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: 'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    ],
     summary:
       '全站唯一主推品牌。采用全线 IPLC 专线架构，全节点 1x 流量倍率且不限同时在线设备数，兼顾月付、限时年付及 100G 永久不限时包，适合晚高峰稳定性、AI 工具与流媒体用户。',
     positioning: '全站唯一主推 · 全线 IPLC 专线 · 1x 倍率多场景主力梯子',

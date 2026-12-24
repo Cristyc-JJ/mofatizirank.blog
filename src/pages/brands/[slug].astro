@@ -72,6 +72,7 @@ const articleSchema = {
     <div style="display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px;">
       <a
         href={brand.registerUrl}
+        data-random-urls={brand.registerUrls ? JSON.stringify(brand.registerUrls) : undefined}
         class="btn btn-primary"
         target="_blank"
         rel="noopener noreferrer nofollow sponsored"

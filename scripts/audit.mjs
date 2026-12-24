@@ -31,7 +31,16 @@ assert(indexHtml.includes('<link rel="canonical" href="https://mofatizirank.blog
 assert(indexHtml.includes('"@type":"ItemList"') || indexHtml.includes('"@type": "ItemList"'), 'Homepage ItemList JSON-LD missing');
 
 const expectedBrands = [
-  { name: '边缘节点', slug: 'bianyuan-jiedian', url: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9' },
+  {
+    name: '边缘节点',
+    slug: 'bianyuan-jiedian',
+    url: 'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    urls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    ],
+  },
   { name: '极连云', slug: 'jilianyun', url: 'https://vipmjj01.jlyvipaff.com/#/?code=Uc4Y2yl5' },
   { name: '光年梯', slug: 'guangnianti', url: 'https://gnt001.gntvipaff.cc/#/?code=MGibKzrz' },
   { name: '速界', slug: 'sujie', url: 'https://wudaogang.speedworldaff.com/#/register?code=HOJbbjuY' },
@@ -48,6 +57,11 @@ const expectedBrands = [
 for (const b of expectedBrands) {
   assert(indexHtml.includes(b.name), `Homepage missing brand: ${b.name}`);
   assert(indexHtml.includes(b.url), `Homepage missing exact URL for ${b.name}: ${b.url}`);
+  if (b.urls) {
+    for (const u of b.urls) {
+      assert(indexHtml.includes(u), `Homepage missing random URL for ${b.name}: ${u}`);
+    }
+  }
   assert(fs.existsSync(path.join(distDir, 'images/brands', `${b.slug}.webp`)), `Missing local logo: ${b.slug}.webp`);
   assert(fs.existsSync(path.join(distDir, 'brands', b.slug, 'index.html')), `Missing brand page: /brands/${b.slug}/`);
 }
