@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const key = 'mofatizirank2026indexnowkey';
+const key = 'cfe19edf77e34b0e93930093a3d4ad49';
 const host = 'mofatizirank.blog';
 const keyLocation = `https://${host}/${key}.txt`;
 
